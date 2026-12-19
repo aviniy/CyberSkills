@@ -43,6 +43,8 @@ Run the Python standard library test suites from the repository root. With TShar
 ```powershell
 python -m unittest discover -s skills/nmap-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/wireshark-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/burp-suite-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/owasp-zap-analysis/tests -p "test_*.py"
 ```
 
 Review skill metadata against the [Agent Skills specification](https://agentskills.io/specification). Validate independently after any change to helper scripts, the supported input format, or the reporting contract.
@@ -54,8 +56,8 @@ Use version-appropriate official documentation before adding or changing a workf
 | Tool | Official documentation |
 | --- | --- |
 | Nmap | [XML output](https://nmap.org/book/output-formats-xml-output.html), [XML DTD](https://nmap.org/book/nmap-dtd.html), [port states](https://nmap.org/book/man-port-scanning-basics.html) |
-| Burp Suite | [Issue report settings](https://portswigger.net/burp/documentation/desktop/running-scans/reporting/report-settings) |
-| OWASP ZAP | [Report templates](https://www.zaproxy.org/docs/desktop/addons/report-generation/templates/) |
+| Burp Suite | [Issue report settings](https://portswigger.net/burp/documentation/desktop/running-scans/reporting/report-settings), [issue classifications](https://portswigger.net/burp/documentation/desktop/running-scans/results/issues) |
+| OWASP ZAP | [Report templates](https://www.zaproxy.org/docs/desktop/addons/report-generation/templates/), [Traditional JSON](https://www.zaproxy.org/docs/desktop/addons/report-generation/report-traditional-json/), [alert classifications](https://www.zaproxy.org/docs/desktop/start/features/alerts/) |
 | FTK Imager | [Product and evidence handling capabilities](https://www.exterro.com/digital-forensics-software/ftk-imager) |
 | Wireshark | [Packet exports](https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html), [frame fields](https://www.wireshark.org/docs/dfref/f/frame.html), [timestamps](https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTimestamps.html), [TShark](https://www.wireshark.org/docs/man-pages/tshark.html) |
 | IDA | [User documentation](https://docs.hex-rays.com/) |

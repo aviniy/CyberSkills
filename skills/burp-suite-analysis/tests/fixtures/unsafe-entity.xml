@@ -1,0 +1,4 @@
+<!DOCTYPE issues [
+  <!ENTITY example "benign fixture">
+]>
+<issues><issue><name>&example;</name></issue></issues>

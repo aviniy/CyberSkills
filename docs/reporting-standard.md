@@ -24,6 +24,12 @@ In Nmap analysis, report open, closed, and uncertain port states as observed by 
 
 When the user supplies a permitted-open-port baseline, compare confirmed open ports with it within the scope of the supplied lab artifacts. Report deviations and their evidence without inferring an unsupported severity score.
 
+## Web application reports
+
+Keep Burp issue records, ZAP alert groups and individual ZAP instances as separate counting units. Preserve the tool's classification of false positives. Burp records them under severity, while ZAP uses confidence for both False Positive and Confirmed. Report any differences between listed and declared ZAP instance counts.
+
+Export filters can omit records. Limit conclusions to the supplied report. Remediation guidance coverage measures how many records include advice. Verifying completed fixes requires separate evidence.
+
 ## Forensic evidence
 
 Where supported by a future forensic skill, record the hashed object and algorithm, tool version, relevant offsets or record locations, available timestamps and their time zones, and any incomplete acquisition or analysis steps. Preserve the source image and exported artifacts without modification.

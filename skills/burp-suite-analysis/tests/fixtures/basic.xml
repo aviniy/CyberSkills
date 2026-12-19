@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE issues [
+  <!ELEMENT issues (issue*)>
+  <!ATTLIST issues burpVersion CDATA #IMPLIED exportTime CDATA #IMPLIED>
+  <!ELEMENT issue (serialNumber,type,name,host,path,location,severity,confidence,remediationBackground?,remediationDetail?)>
+  <!ELEMENT serialNumber (#PCDATA)>
+  <!ELEMENT type (#PCDATA)>
+  <!ELEMENT name (#PCDATA)>
+  <!ELEMENT host (#PCDATA)>
+  <!ELEMENT path (#PCDATA)>
+  <!ELEMENT location (#PCDATA)>
+  <!ELEMENT severity (#PCDATA)>
+  <!ELEMENT confidence (#PCDATA)>
+  <!ELEMENT remediationBackground (#PCDATA)>
+  <!ELEMENT remediationDetail (#PCDATA)>
+]>
+<issues burpVersion="2025.1" exportTime="Mon Jan 20 10:00:00 UTC 2025">
+  <issue>
+    <serialNumber>1001</serialNumber>
+    <type>134250496</type>
+    <name>Manually generated issue</name>
+    <host>https://example.invalid</host>
+    <path>/sample-a</path>
+    <location>Training sample A</location>
+    <severity>Medium</severity>
+    <confidence>Firm</confidence>
+    <remediationBackground><![CDATA[Review the local configuration record.]]></remediationBackground>
+    <remediationDetail>Document the review date.</remediationDetail>
+  </issue>
+  <issue>
+    <serialNumber>1002</serialNumber>
+    <type>134250496</type>
+    <name>Manually generated issue</name>
+    <host>https://example.invalid</host>
+    <path>/sample-b</path>
+    <location>Training sample B</location>
+    <severity>Low</severity>
+    <confidence>Certain</confidence>
+    <remediationDetail>Confirm the owner in the asset inventory.</remediationDetail>
+  </issue>
+  <issue>
+    <serialNumber>1003</serialNumber>
+    <type>134217728</type>
+    <name>Extension generated issue</name>
+    <host>https://example.invalid</host>
+    <path>/sample-c</path>
+    <location>Training sample C</location>
+    <severity>Information</severity>
+    <confidence>Tentative</confidence>
+  </issue>
+</issues>

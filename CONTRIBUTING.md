@@ -12,11 +12,13 @@ Contributions should improve the accuracy, portability, or usability of an indiv
 6. Add small, synthetic fixtures and tests for normal, incomplete, and malformed inputs.
 7. Test the skill independently from its repository.
 
-Run both suites from the repository root before proposing changes.
+Run all suites from the repository root before proposing changes.
 
 ```powershell
 python -m unittest discover -s skills/nmap-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/wireshark-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/burp-suite-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/owasp-zap-analysis/tests -p "test_*.py"
 ```
 
 The Wireshark capture integration tests use local TShark when available. See the [development guide](docs/development-guide.md) for skill structure and documentation requirements.

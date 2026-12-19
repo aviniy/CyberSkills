@@ -1,0 +1,71 @@
+{
+  "@programName": "ZAP",
+  "@version": "Dev Build",
+  "@generated": "Fri, 4 Feb 2022 13:04:51",
+  "created": "2022-02-04T13:04:51.236211400Z",
+  "site": [
+    {
+      "@name": "https://first.example.invalid",
+      "@host": "first.example.invalid",
+      "@port": "443",
+      "@ssl": "true",
+      "alerts": [
+        {
+          "pluginid": "99991001",
+          "alertRef": "99991001",
+          "alert": "Sample review A",
+          "name": "Sample review A",
+          "riskcode": "3",
+          "confidence": "2",
+          "riskdesc": "High (Medium)",
+          "desc": "SYNTHETIC_PRIVATE_NOTE",
+          "instances": [
+            {"uri": "https://first.example.invalid/one"},
+            {"uri": "https://first.example.invalid/two"}
+          ],
+          "count": "2",
+          "systemic": true,
+          "solution": "<p>Review the approved baseline with the owner.</p>"
+        },
+        {
+          "pluginid": "99991002",
+          "alertRef": "99991002-1",
+          "alert": "Sample review B",
+          "name": "Sample review B",
+          "riskcode": 1,
+          "confidence": 0,
+          "riskdesc": "Low (False Positive)",
+          "instances": [
+            {"uri": "https://first.example.invalid/three"}
+          ],
+          "count": 1,
+          "systemic": false,
+          "solution": ""
+        }
+      ]
+    },
+    {
+      "@name": "https://second.example.invalid",
+      "@host": "second.example.invalid",
+      "@port": "443",
+      "@ssl": "true",
+      "alerts": [
+        {
+          "pluginid": "99991001",
+          "alertRef": "99991001",
+          "alert": "Sample review A",
+          "name": "Sample review A",
+          "riskcode": "3",
+          "confidence": "4",
+          "riskdesc": "High (Confirmed)",
+          "instances": [
+            {"uri": "https://second.example.invalid/one"}
+          ],
+          "count": "1",
+          "systemic": true,
+          "solution": "Record the review decision."
+        }
+      ]
+    }
+  ]
+}

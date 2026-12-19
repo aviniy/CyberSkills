@@ -1,0 +1,28 @@
+{
+  "site": [
+    {
+      "@name": "https://partial.example.invalid",
+      "alerts": [
+        {
+          "pluginid": "99991001",
+          "alertRef": "99991001",
+          "name": "Sample review A",
+          "riskcode": "9",
+          "confidence": "1",
+          "count": "2"
+        },
+        {
+          "pluginid": "99991002",
+          "alertRef": "99991002-1",
+          "name": "Sample review B",
+          "riskcode": "0",
+          "confidence": "8",
+          "instances": [
+            {"uri": "https://partial.example.invalid/one"}
+          ],
+          "count": "3"
+        }
+      ]
+    }
+  ]
+}

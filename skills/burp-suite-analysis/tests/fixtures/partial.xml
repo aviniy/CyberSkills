@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<issues>
+  <issue>
+    <serialNumber>201</serialNumber>
+    <type>134250496</type>
+    <severity>False positive</severity>
+    <confidence>Certain</confidence>
+  </issue>
+  <issue>
+    <serialNumber>201</serialNumber>
+    <type>134250496</type>
+    <severity>Informational</severity>
+    <confidence>Unassigned</confidence>
+    <remediationDetail>   </remediationDetail>
+  </issue>
+  <issue>
+    <severity>Unassigned</severity>
+  </issue>
+</issues>

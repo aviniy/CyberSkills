@@ -10,10 +10,14 @@ The workflows use artifacts supplied by the user from authorized environments, i
 | --- | --- | --- |
 | [nmap-analysis](skills/nmap-analysis/SKILL.md) | 0.1.0 | Implemented |
 | [wireshark-analysis](skills/wireshark-analysis/SKILL.md) | 0.2.0 | Implemented |
+| [burp-suite-analysis](skills/burp-suite-analysis/SKILL.md) | 0.3.0 | Implemented |
+| [owasp-zap-analysis](skills/owasp-zap-analysis/SKILL.md) | 0.3.0 | Implemented |
 
 The Nmap skill reads existing XML results locally. It inventories reported hosts and ports, preserves observed port states and service identification confidence, compares confirmed open ports with an optional local policy, and generates JSON or Markdown.
 
 The Wireshark skill summarizes protocols, IP endpoints, bidirectional IP pairs, frame lengths and timing from saved exports or captures. It records the source SHA-256 and flags limitations such as truncated frames and missing timestamps.
+
+The Burp Suite and OWASP ZAP skills summarize saved reports by severity or risk, confidence and availability of remediation guidance. Both produce aggregate reports that omit targets, issue names, HTTP messages and free-text evidence.
 
 ## Getting started
 
@@ -24,7 +28,7 @@ Requirements
 - TShark for PCAP and PCAPNG files. The analyzer checks `PATH` and the standard Windows installation at `C:\Program Files\Wireshark`.
 - Codex with Agent Skills support when using the skill through Codex
 
-Run the examples from the repository root. Both analyzers write JSON to standard output by default. Use `--format markdown` for a readable report and `--output FILE` to write a new file. Existing files are preserved.
+Run the examples from the repository root. All analyzers write JSON to standard output by default. Use `--format markdown` for a readable report and `--output FILE` to write a new file. Existing files are preserved.
 
 ### Nmap XML
 
@@ -84,19 +88,40 @@ python skills/wireshark-analysis/scripts/analyze_wireshark.py INPUT [--format js
 
 See the [Wireshark skill instructions](skills/wireshark-analysis/SKILL.md) for supported fields and interpretation guidance.
 
+### Burp Suite and OWASP ZAP reports
+
+Each analyzer uses the Python standard library and accepts a saved export up to 16 MiB. Run the examples on the bundled synthetic reports.
+
+```powershell
+python skills/burp-suite-analysis/scripts/analyze_burp.py skills/burp-suite-analysis/tests/fixtures/basic.xml --format markdown
+python skills/owasp-zap-analysis/scripts/analyze_zap.py skills/owasp-zap-analysis/tests/fixtures/basic.json --format markdown
+```
+
+To analyze your own report, provide the local export path and choose the output format.
+
+```text
+python skills/burp-suite-analysis/scripts/analyze_burp.py INPUT.xml [--format json|markdown] [--output FILE]
+python skills/owasp-zap-analysis/scripts/analyze_zap.py INPUT.json [--format json|markdown] [--output FILE]
+```
+
+- **Burp Suite Professional** exports issues as XML. The report counts individual issues and distinct issue types. [Burp Suite skill instructions](skills/burp-suite-analysis/SKILL.md)
+- **OWASP ZAP** exports Traditional JSON reports. The summary counts alert groups and distinct alert references, then compares listed instances with declared counts. [OWASP ZAP skill instructions](skills/owasp-zap-analysis/SKILL.md)
+
 ## Install a skill independently
 
-Copy the complete directory for the skill you want into a local project's `.agents/skills/` directory. Keep its original folder name. For example, `skills/wireshark-analysis` becomes `.agents/skills/wireshark-analysis`. Select the installed skill with `$wireshark-analysis` or `$nmap-analysis`.
+Copy the complete directory for the skill you want into a local project's `.agents/skills/` directory. Keep its original folder name. For example, copy `skills/burp-suite-analysis` to `.agents/skills/burp-suite-analysis` and select it with `$burp-suite-analysis`.
 
 See [OpenAI's documentation for standalone skills](https://learn.chatgpt.com/docs/build-skills) for discovery locations and invocation.
 
 ## Run tests
 
-Run either suite from the repository root.
+Run the suites from the repository root.
 
 ```powershell
 python -m unittest discover -s skills/nmap-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/wireshark-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/burp-suite-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/owasp-zap-analysis/tests -p "test_*.py"
 ```
 
 The bundled samples are synthetic and use reserved documentation addresses. Tests process local files offline. Wireshark capture integration tests use TShark when available.

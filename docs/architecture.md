@@ -12,7 +12,9 @@ CyberSkills/
 ├── .gitignore
 ├── docs/
 └── skills/
+    ├── burp-suite-analysis/
     ├── nmap-analysis/
+    ├── owasp-zap-analysis/
     └── wireshark-analysis/
         ├── SKILL.md
         ├── LICENSE
@@ -68,12 +70,24 @@ The report summarizes protocols, IP endpoints and bidirectional IP pairs. Frame 
 - [Wireshark timestamps](https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTimestamps.html)
 - [TShark manual](https://www.wireshark.org/docs/man-pages/tshark.html)
 
+## Burp Suite and OWASP ZAP implementations
+
+Each skill reads one saved export of up to 16 MiB using the Python standard library. Both report aggregate counts and source metadata. They omit individual targets, URLs, HTTP messages and narrative fields.
+
+| Skill | Input | Counting rules |
+| --- | --- | --- |
+| `burp-suite-analysis` | Burp Suite Professional XML issue export | Count each `issue` record once by severity and confidence. Use `type` to count distinct issue types. |
+| `owasp-zap-analysis` | ZAP Traditional JSON | Count each alert object under a site once by risk and confidence. Track distinct alert references, listed instances and declared counts separately. |
+
+The reports also count records that include remediation guidance. The [reporting standard](reporting-standard.md) describes how to interpret these measures.
+
+- [Burp Suite XML reports](https://portswigger.net/burp/documentation/desktop/running-scans/reporting/report-settings) and [issue classifications](https://portswigger.net/burp/documentation/desktop/running-scans/results/issues)
+- [ZAP Traditional JSON](https://www.zaproxy.org/docs/desktop/addons/report-generation/report-traditional-json/) and [alert classifications](https://www.zaproxy.org/docs/desktop/start/features/alerts/)
+
 ## Future skills
 
 | Skill | Initial input contract |
 | --- | --- |
-| `burp-suite-analysis` | Burp Suite exported issue report XML |
-| `owasp-zap-analysis` | OWASP ZAP JSON reports |
 | `ftk-imager-analysis` | Image verification records and exported file listings |
 | `ida-analysis` | User-exported listings, MAP files, and available pseudocode |
 | `ghidra-analysis` | Exported XML, SARIF, or text |
