@@ -1,0 +1,68 @@
+[
+  {
+    "_index": "packets-2023-11-14",
+    "_source": {
+      "layers": {
+        "frame": {
+          "frame.number": "1",
+          "frame.time_epoch": "1700000000.000000000",
+          "frame.time_relative": "0.000000000",
+          "frame.len": "60",
+          "frame.cap_len": "60",
+          "frame.protocols": "eth:ethertype:ip:tcp"
+        },
+        "ip": {
+          "ip.src": "192.0.2.1",
+          "ip.addr": "192.0.2.1",
+          "ip.dst": "192.0.2.2",
+          "ip.addr": "192.0.2.2"
+        },
+        "tcp": {"tcp.len": "0"}
+      }
+    }
+  },
+  {
+    "_index": "packets-2023-11-14",
+    "_source": {
+      "layers": {
+        "frame": {
+          "frame.number": "2",
+          "frame.time_epoch": "1700000000.250000000",
+          "frame.time_relative": "0.250000000",
+          "frame.len": "60",
+          "frame.cap_len": "60",
+          "frame.protocols": "eth:ethertype:ip:tcp"
+        },
+        "ip": {
+          "ip.src": "192.0.2.2",
+          "ip.addr": "192.0.2.2",
+          "ip.dst": "192.0.2.1",
+          "ip.addr": "192.0.2.1"
+        },
+        "tcp": {"tcp.len": "0"}
+      }
+    }
+  },
+  {
+    "_index": "packets-2023-11-14",
+    "_source": {
+      "layers": {
+        "frame": {
+          "frame.number": "3",
+          "frame.time_epoch": "1700000001.000000000",
+          "frame.time_relative": "1.000000000",
+          "frame.len": "62",
+          "frame.cap_len": "62",
+          "frame.protocols": "eth:ethertype:ipv6:udp"
+        },
+        "ipv6": {
+          "ipv6.src": "2001:db8::1",
+          "ipv6.addr": "2001:db8::1",
+          "ipv6.dst": "2001:db8::2",
+          "ipv6.addr": "2001:db8::2"
+        },
+        "udp": {"udp.length": "8"}
+      }
+    }
+  }
+]

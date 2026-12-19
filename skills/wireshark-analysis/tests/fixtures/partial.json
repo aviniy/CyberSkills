@@ -1,0 +1,31 @@
+[
+  {
+    "_source": {
+      "layers": {
+        "frame": {
+          "frame.number": "1",
+          "frame.time_epoch": "1700000000.000000000",
+          "frame.len": "74",
+          "frame.cap_len": "54",
+          "frame.protocols": "eth:ethertype:ip:tcp"
+        },
+        "ip": {
+          "ip.src": "192.0.2.1",
+          "ip.dst": "192.0.2.2"
+        }
+      }
+    }
+  },
+  {
+    "_source": {
+      "layers": {
+        "frame": {
+          "frame.number": "2",
+          "frame.len": "42",
+          "frame.cap_len": "42",
+          "frame.protocols": "eth:ethertype:arp"
+        }
+      }
+    }
+  }
+]

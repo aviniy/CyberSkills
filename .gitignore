@@ -1,0 +1,32 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Local configuration and editor artifacts
+.env
+.env.*
+*.local.json
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local evidence and generated output
+/evidence/
+/reports/
+/output/
+/tmp/
+*.log
+
+# Local agent configuration and work records
+/.codex/
+/.agents/

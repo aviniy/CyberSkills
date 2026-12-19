@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap" start="1700000300" version="7.95" xmloutputversion="1.05">
+  <verbose level="0"/>
+  <debugging level="0"/>
+  <host>
+    <status state="up" reason="syn-ack" reason_ttl="0"/>
+    <address addr="203.0.113.10" addrtype="ipv4"/>
+    <ports>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack" reason_ttl="0"/>
+      </port>
+    </ports>
+  </host>
+</nmaprun>

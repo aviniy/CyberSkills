@@ -1,0 +1,4 @@
+"No.","Time","Source","Destination","Protocol","Length","Info"
+"1","0.000000","192.0.2.1","192.0.2.2","TCP","60","Fixture, ""표본"" → SYNTHETIC_INFO_ONLY"
+"2","0.250000","192.0.2.2","192.0.2.1","TCP","60","[ACK] Len=0"
+"3","1.000000","2001:db8::1","2001:db8::2","UDP","62","Len=0"

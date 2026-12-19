@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" start="1700000100" version="7.95" xmloutputversion="1.05">
+  <verbose level="0"/>
+  <debugging level="0"/>
+  <host starttime="1700000100" endtime="1700000101">
+    <status state="up" reason="syn-ack" reason_ttl="0"/>
+    <address addr="192.0.2.20" addrtype="ipv4"/>
+    <ports>
+      <extraports state="closed" count="2">
+        <extrareasons reason="resets" count="2"/>
+      </extraports>
+      <port protocol="tcp" portid="80">
+        <state state="closed" reason="reset" reason_ttl="0"/>
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack" reason_ttl="0"/>
+        <service name="https" method="table" conf="3"/>
+      </port>
+      <port protocol="tcp" portid="8080">
+        <state state="filtered" reason="no-response" reason_ttl="0"/>
+      </port>
+    </ports>
+  </host>
+  <host starttime="1700000101" endtime="1700000102">
+    <status state="up" reason="syn-ack" reason_ttl="0"/>
+    <address addr="198.51.100.20" addrtype="ipv4"/>
+    <ports>
+      <port protocol="tcp" portid="22">
+        <state state="unfiltered" reason="reset" reason_ttl="0"/>
+      </port>
+      <port protocol="tcp" portid="25">
+        <state state="closed|filtered" reason="no-response" reason_ttl="0"/>
+      </port>
+      <port protocol="tcp" portid="8443">
+        <state state="open" reason="syn-ack" reason_ttl="0"/>
+      </port>
+      <port protocol="udp" portid="53">
+        <state state="open|filtered" reason="no-response" reason_ttl="0"/>
+      </port>
+    </ports>
+  </host>
+  <runstats>
+    <finished time="1700000102" elapsed="2.00" exit="success"/>
+    <hosts up="2" down="0" total="2"/>
+  </runstats>
+</nmaprun>

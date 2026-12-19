@@ -1,0 +1,67 @@
+# Development guide
+
+## Skill contract
+
+Each skill implements a focused task around an officially documented tool output. Its directory name matches the `name` in `SKILL.md`.
+
+The required YAML frontmatter contains `name` and `description`. The description states the analysis task and suitable inputs. Additional supported metadata is optional.
+
+Use progressive disclosure to keep the primary instructions concise.
+
+| File or directory | Purpose |
+| --- | --- |
+| `SKILL.md` | Skill entry point, workflow, constraints, and resource references |
+| `scripts/` | Executable helpers for deterministic tasks |
+| `references/` | Focused format and interpretation documentation |
+| `assets/` | Reusable report templates and other output resources |
+| `tests/fixtures/` | Small local synthetic input samples |
+| `tests/` | Automated, offline validation |
+
+The skill should function after copying its directory to a local skill discovery location documented by the host.
+
+## Implementing an analyzer
+
+1. Document a supported artifact format with an official source.
+2. Select the smallest useful set of input fields and preserve their documented meaning.
+3. Define how malformed, absent, unknown, and partially recorded fields are handled.
+4. Implement deterministic parsing and output with minimal dependencies.
+5. Track provenance, including the source format, available tool version, and source hash where applicable.
+6. Add concise instructions for interpreting the structured output and identifying limitations.
+
+When a parser supports XML, use local parsing and prevent external resource retrieval. Treat structured formats and text fields as untrusted input and keep data handling bounded by the expected artifact.
+
+Prefer local processing with the supplied files. Tools, integrations, privileges, and network access are only necessary when the documented workflow explicitly depends on them.
+
+## Validation
+
+Cover normal inputs, multiple records, missing fields, unexpected values, malformed files, and incomplete results. For defensive interpretation, verify that policy observations and uncertainties follow the source evidence.
+
+Test the structured output and the equivalent human-readable report. Tests must run using bundled fixtures without requiring access to real systems or personal data.
+
+Run the Python standard library test suites from the repository root. With TShark available, the Wireshark suite also checks saved synthetic captures against the local decoder.
+
+```powershell
+python -m unittest discover -s skills/nmap-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/wireshark-analysis/tests -p "test_*.py"
+```
+
+Review skill metadata against the [Agent Skills specification](https://agentskills.io/specification). Validate independently after any change to helper scripts, the supported input format, or the reporting contract.
+
+## Official tool references
+
+Use version-appropriate official documentation before adding or changing a workflow.
+
+| Tool | Official documentation |
+| --- | --- |
+| Nmap | [XML output](https://nmap.org/book/output-formats-xml-output.html), [XML DTD](https://nmap.org/book/nmap-dtd.html), [port states](https://nmap.org/book/man-port-scanning-basics.html) |
+| Burp Suite | [Issue report settings](https://portswigger.net/burp/documentation/desktop/running-scans/reporting/report-settings) |
+| OWASP ZAP | [Report templates](https://www.zaproxy.org/docs/desktop/addons/report-generation/templates/) |
+| FTK Imager | [Product and evidence handling capabilities](https://www.exterro.com/digital-forensics-software/ftk-imager) |
+| Wireshark | [Packet exports](https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html), [frame fields](https://www.wireshark.org/docs/dfref/f/frame.html), [timestamps](https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTimestamps.html), [TShark](https://www.wireshark.org/docs/man-pages/tshark.html) |
+| IDA | [User documentation](https://docs.hex-rays.com/) |
+| Ghidra | [Official documentation](https://ghidra.re/) |
+| x64dbg | [Official documentation](https://help.x64dbg.com/) |
+| Volatility 3 | [CLI documentation](https://volatility3.readthedocs.io/en/stable/vol-cli.html) |
+| Autopsy | [Data sources](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/ds_page.html), [reporting](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/reporting_page.html) |
+
+Record the specific tool version or validated format where known. Confirm newly supported options and fields against the relevant documentation before implementing their use.
