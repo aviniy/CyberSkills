@@ -10,7 +10,10 @@ CyberSkills/
 ├── LICENSE
 ├── CONTRIBUTING.md
 ├── .gitignore
+├── plugin.json
 ├── docs/
+├── scripts/
+├── tests/
 └── skills/
     ├── autopsy-analysis/
     ├── burp-suite-analysis/
@@ -128,6 +131,10 @@ The [development guide](development-guide.md) links the official format referenc
 
 ## Packaging
 
-The development layout serves both individual skill installation and future plugin packaging. Each directory under `skills/` can be distributed as a standalone skill. After multiple skills are implemented and independently validated, a root `plugin.json` can describe the portable package and its included skills.
+The root [plugin.json](../plugin.json) declares the portable plugin identity and the OpenAI interface metadata. The host discovers the ten folders under `skills/`. The plugin adds no hooks, MCP servers, account connections or shared runtime dependency. A skill uses only its own directory and the prerequisites documented there.
+
+The [builder](../scripts/build_plugin.py) reads a reviewed list of source files once. Each skill archive, the plugin archive and the unpacked marketplace copy use the same bytes. The build generates the local catalog under the distribution directory. Project settings and the developer's own plugin configuration stay outside the package.
+
+The [integration tests](../tests/test_integration.py) run the analyzers from isolated archive installations. The [Codex discovery check](../scripts/verify_codex.py) verifies the standalone and namespaced skill paths with temporary CLI profiles. See [packaging and installation](packaging.md) for usage.
 
 Refer to the [Agent Skills specification](https://agentskills.io/specification), [OpenAI skill guide](https://learn.chatgpt.com/docs/build-skills), and [plugin packaging guide](https://developers.openai.com/plugins/build/plugins).

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cyberskills",
+  "version": "1.0.0",
+  "description": "Summarize saved security and forensic tool exports locally with ten independent analysis skills.",
+  "author": {
+    "name": "aviniy"
+  },
+  "repository": "https://github.com/aviniy/CyberSkills",
+  "license": "Apache-2.0",
+  "keywords": ["security", "forensics", "offline", "reporting"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CyberSkills",
+        "shortDescription": "Review saved security reports",
+        "longDescription": "Review authorized exports from Nmap, Wireshark, Burp Suite, OWASP ZAP, FTK Imager, Autopsy, Volatility 3, IDA, Ghidra and x64dbg. Summarize observations and coverage limits in JSON or Markdown. The analyzers run locally with Python 3.10 or later. Saved packet captures also require TShark.",
+        "developerName": "aviniy",
+        "category": "Security",
+        "defaultPrompt": [
+          "Summarize the attached forensic export and identify missing fields.",
+          "Compare the time coverage of my Autopsy and Volatility 3 exports. Keep each source and its limits separate.",
+          "Review these saved reports and write a Markdown summary with the source hashes."
+        ]
+      }
+    }
+  }
+}

@@ -34,6 +34,8 @@ Prefer local processing with the supplied files. Tools, integrations, privileges
 
 ## Validation
 
+Use `python -B -m unittest discover -s tests -p "test_*.py"` from the repository root to run every skill suite and the release checks. The tests build temporary archives, verify checksums and run each analyzer in both installation modes. Individual suites can still run from a copied skill directory with `python -B -m unittest discover -s tests`.
+
 Cover normal inputs, multiple records, missing fields, unexpected values, malformed files, and incomplete results. For defensive interpretation, verify that policy observations and uncertainties follow the source evidence.
 
 Test the structured output and the equivalent human-readable report. Tests must run using bundled fixtures without requiring access to real systems or personal data.
@@ -60,6 +62,13 @@ python -m unittest discover -s skills/x64dbg-analysis/tests -p "test_*.py"
 ```
 
 Review skill metadata against the [Agent Skills specification](https://agentskills.io/specification). Validate independently after any change to helper scripts, the supported input format, or the reporting contract.
+
+## Release checks
+
+1. Confirm the [portable manifest](../plugin.json) follows the [OpenAI packaging guide](https://developers.openai.com/plugins/build/plugins). Keep the plugin version independent of each skill's version.
+2. Check the reviewed inputs in [build_plugin.py](../scripts/build_plugin.py) against the files needed by each skill. The builder excludes unlisted files, rejects source links, normalizes CRLF to LF in text and preserves capture bytes. ZIP paths, ordering, permissions and timestamps are fixed for repeatable builds on the same toolchain.
+3. Run the full test command above. Run `python -B scripts/verify_codex.py` to check actual local discovery with a compatible Codex CLI. This is a separate host check because the Python suite requires no Codex installation.
+4. Build into a new output directory. Check the archive hashes against `SHA256SUMS` and inspect the [distribution layout](packaging.md#build-from-a-local-checkout) before sharing any files. Generated packages remain in the ignored `dist/` directory by default.
 
 ## Official tool references
 

@@ -12,20 +12,13 @@ Contributions should improve the accuracy, portability, or usability of an indiv
 6. Add small, synthetic fixtures and tests for normal, incomplete, and malformed inputs.
 7. Test the skill independently from its repository.
 
-Run all suites from the repository root before proposing changes.
+Run all skill suites and packaging tests from the repository root before proposing changes.
 
 ```powershell
-python -m unittest discover -s skills/nmap-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/wireshark-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/burp-suite-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/owasp-zap-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/ftk-imager-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/autopsy-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/volatility3-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/ida-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/ghidra-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/x64dbg-analysis/tests -p "test_*.py"
+python -B -m unittest discover -s tests -p "test_*.py"
 ```
+
+When adding a resource, include it in the reviewed file list in [the builder](scripts/build_plugin.py). Check that the resource works in both installation modes. For changes to plugin metadata or skill discovery, run `python -B scripts/verify_codex.py` with a compatible CLI. Use the [packaging guide](docs/packaging.md) for the release layout.
 
 The Wireshark capture integration tests use local TShark when available. See the [development guide](docs/development-guide.md) for skill structure and documentation requirements.
 

@@ -1,8 +1,18 @@
 # CyberSkills
 
-CyberSkills is a project for independently installable Agent Skills that interpret cybersecurity tool output and produce evidence-based defensive analysis reports.
+CyberSkills 1.0.0 bundles ten independently installable Agent Skills in one [portable plugin](plugin.json). Each skill reads saved cybersecurity tool output and produces a defensive analysis report in JSON or Markdown.
 
 The workflows use artifacts supplied by the user from authorized environments, including lab results and digital forensic evidence.
+
+## Choose an installation
+
+| Goal | How to start |
+| --- | --- |
+| Use one skill | Copy its complete directory from `skills/` into the target project's `.agents/skills/`. |
+| Use all ten in Codex | Run `python scripts/build_plugin.py` and follow the [local marketplace instructions](docs/packaging.md#install-all-ten-skills). |
+| Distribute the package | The same build produces `dist/cyberskills-1.0.0.zip`, individual ZIPs under `dist/standalone/` and a SHA-256 checksum list. |
+
+Choose one installation mode per project. The [two-report example](docs/packaging.md#compare-two-reports) uses the bundled Autopsy and Volatility 3 skills in a single review. Plugin and individual skill versions are tracked separately.
 
 ## Available skills
 
@@ -171,30 +181,17 @@ The x64dbg tests decode [synthetic trace samples](skills/x64dbg-analysis/tests/f
 
 The reports identify the supplied export by SHA-256. A selected range, omitted columns or a short recording can limit the results. The skill guides document the tested formats and their limits.
 
-## Install a skill independently
-
-Copy the complete directory for the skill you want into a local project's `.agents/skills/` directory. Keep its original folder name. For example, copy `skills/volatility3-analysis` to `.agents/skills/volatility3-analysis` and select it with `$volatility3-analysis`.
-
-See [OpenAI's documentation for standalone skills](https://learn.chatgpt.com/docs/build-skills) for discovery locations and invocation.
-
 ## Run tests
 
-Run the suites from the repository root.
+Run the ten skill suites, build checks and integration tests from the repository root.
 
 ```powershell
-python -m unittest discover -s skills/nmap-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/wireshark-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/burp-suite-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/owasp-zap-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/ftk-imager-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/autopsy-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/volatility3-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/ida-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/ghidra-analysis/tests -p "test_*.py"
-python -m unittest discover -s skills/x64dbg-analysis/tests -p "test_*.py"
+python -B -m unittest discover -s tests -p "test_*.py"
 ```
 
 The bundled samples are synthetic and use reserved documentation addresses where applicable. Tests process local files offline. Wireshark capture integration tests use TShark when available.
+
+With a compatible local Codex CLI, run `python -B scripts/verify_codex.py` to check discovery in temporary profiles. For individual test commands see the [development guide](docs/development-guide.md#validation).
 
 ## Roadmap
 
@@ -206,16 +203,17 @@ The bundled samples are synthetic and use reserved documentation addresses where
 | 0.4.0 | FTK Imager, Autopsy |
 | 0.5.0 | Volatility 3 |
 | 0.6.0 | IDA, Ghidra, x64dbg |
-| 1.0.0 | Integrated validation and plugin packaging |
+| 1.0.0 | Integrated validation, standalone archives and portable Codex plugin |
 
 ## Project documentation
 
 - [Architecture](docs/architecture.md)
+- [Build, install and use the plugin](docs/packaging.md)
 - [Development guide](docs/development-guide.md)
 - [Reporting standard](docs/reporting-standard.md)
 - [Contribution guide](CONTRIBUTING.md)
 
-The project's skill format follows the [Agent Skills specification](https://agentskills.io/specification). A future bundled release will follow the [OpenAI plugin packaging guide](https://developers.openai.com/plugins/build/plugins).
+The project's skill format follows the [Agent Skills specification](https://agentskills.io/specification). Packaging follows the [OpenAI plugin packaging guide](https://developers.openai.com/plugins/build/plugins).
 
 ## License
 
