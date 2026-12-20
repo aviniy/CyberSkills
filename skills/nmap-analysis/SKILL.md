@@ -1,9 +1,9 @@
 ---
 name: nmap-analysis
-description: 엔맵(Nmap) 기본 예제와 저장된 XML 보고서에서 호스트 수와 포트 상태별 건수를 집계합니다. 단순 집계에도 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize host and port counts, completion and approved policy comparisons in authorized offline Nmap XML reports.
+description: Nmap(엔맵) XML 예제·샘플이나 저장된 보고서에서 호스트 수와 포트 상태별 건수를 집계할 때 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize host and port counts, completion and approved policy checks in authorized offline reports. Never scan.
 license: Apache-2.0
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # Nmap Analysis

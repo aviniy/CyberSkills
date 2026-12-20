@@ -1,9 +1,9 @@
 ---
 name: owasp-zap-analysis
-description: 잽(OWASP ZAP) 기본 예제와 저장된 Traditional JSON 보고서에서 경고 그룹 수와 발생 건수를 집계합니다. 단순 집계에도 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize alert groups, instances, risk and confidence in authorized OWASP ZAP Traditional JSON reports.
+description: OWASP ZAP(잽) Traditional JSON 예제·샘플이나 저장된 보고서에서 경고 그룹 수와 발생 건수를 셀 때 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize alert groups, listed instances, risk and confidence in authorized offline reports.
 license: Apache-2.0
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # OWASP ZAP report analysis

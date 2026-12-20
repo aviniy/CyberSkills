@@ -1,9 +1,9 @@
 ---
 name: ida-analysis
-description: 아이다(IDA) 기본 예제와 저장된 LST 목록에서 전체 줄 수와 고유 위치 수를 집계합니다. 단순 집계에도 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize line and position counts in authorized IDA listings, MAP table totals and error markers in Hex-Rays pseudocode C exports.
+description: IDA(아이다) LST 예제·샘플이나 저장된 목록에서 전체 줄 수와 고유 위치 수를 셀 때 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Count lines, distinct positions, MAP rows and Hex-Rays pseudocode C error markers in authorized exports.
 license: Apache-2.0
 metadata:
-  version: "0.6.2"
+  version: "0.6.3"
 ---
 
 # IDA export analysis

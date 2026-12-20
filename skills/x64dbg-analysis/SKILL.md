@@ -1,9 +1,9 @@
 ---
 name: x64dbg-analysis
-description: 엑스64디버그(x64dbg) 기본 예제와 저장된 텍스트 로그(TXT·LOG)에서 전체 줄 수와 인식한 줄 수, 미분류 줄 수를 집계합니다. 단순 집계에도 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Count English log markers and check trace framing in authorized x64dbg or x32dbg exports.
+description: x64dbg(엑스64디버그) TXT·LOG 예제·샘플이나 저장된 로그에서 전체 줄 수, 인식한 줄 수와 미분류 줄 수를 셀 때 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Count English log markers and check trace framing in authorized x64dbg or x32dbg exports.
 license: Apache-2.0
 metadata:
-  version: "0.6.2"
+  version: "0.6.3"
 ---
 
 # x64dbg export analysis

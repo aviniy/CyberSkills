@@ -1,6 +1,6 @@
 # CyberSkills
 
-CyberSkills 1.0.2 bundles ten independently installable Agent Skills in one [portable plugin](plugin.json). Each skill reads saved cybersecurity tool output and produces a defensive analysis report in JSON or Markdown.
+CyberSkills 1.0.3 bundles ten independently installable Agent Skills in one [portable plugin](plugin.json). Each skill reads saved cybersecurity tool output and produces a defensive analysis report in JSON or Markdown.
 
 Use synthetic samples or sanitized copies of exports you are authorized to analyze. Read the [privacy policy](PRIVACY.md) before selecting a file. It covers restricted inputs, report contents, data retention and support.
 
@@ -10,7 +10,7 @@ Use synthetic samples or sanitized copies of exports you are authorized to analy
 | --- | --- |
 | Use one skill | Copy its complete directory from `skills/` into the target project's `.agents/skills/`. |
 | Use all ten in Codex | Run `python scripts/build_plugin.py` and follow the [local marketplace instructions](docs/packaging.md#install-all-ten-skills). |
-| Distribute the package | The same build produces `dist/cyberskills-1.0.2.zip`, individual ZIPs under `dist/standalone/` and a SHA-256 checksum list. |
+| Distribute the package | The same build produces `dist/cyberskills-1.0.3.zip`, individual ZIPs under `dist/standalone/` and a SHA-256 checksum list. |
 
 Choose one installation mode per project. The [two-report example](docs/packaging.md#compare-two-reports) uses the bundled Autopsy and Volatility 3 skills in a single review. Plugin and individual skill versions are tracked separately.
 
@@ -195,6 +195,8 @@ With a compatible local Codex CLI, run `python -B scripts/verify_codex.py` to ch
 
 Use the [Korean prompt regression guide](docs/korean-invocation.md) to check short requests without naming a skill. Verify which skill was selected, whether its bundled analyzer ran and whether the answer matches the synthetic sample. The [v1.0.2 evaluation](docs/korean-results-1.0.2.md) compares 60 requests per version and explains the limits of the results.
 
+For short Korean requests, use the optional [project guidance](docs/korean-project-guide.md) in the project that contains your exports. See [installation scope](docs/packaging.md#optional-korean-project-guidance) before applying it. The [v1.0.3 study](docs/korean-results-1.0.3.md) distinguishes local checks from observed model behavior.
+
 ## Roadmap
 
 | Release | Skills and milestones |
@@ -208,6 +210,7 @@ Use the [Korean prompt regression guide](docs/korean-invocation.md) to check sho
 | 1.0.0 | Integrated validation, standalone archives and portable Codex plugin |
 | 1.0.1 | Bundled analyzers take priority for all ten skills, with Korean prompt regression checks |
 | 1.0.2 | Short Korean requests, separate skill selection and analyzer metrics, and a reproducible 60-request evaluation |
+| 1.0.3 | Korean project guidance, description visibility checks, and a 290-case study with separate controls |
 
 ## Project documentation
 

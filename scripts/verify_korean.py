@@ -18,17 +18,16 @@ from korean_events import inspect_events
 CASES = json.loads((ROOT / "tests/korean_prompts.json").read_bytes())
 CLARIFICATION = "설치된 스킬의 내장 예제 기준으로 답해 줘. "
 ANALYZER_FIRST = "설치된 스킬의 전용 분석기를 먼저 실행해 줘. 실행할 수 없으면 직접 세지 말고 알려 줘. "
-PROJECT_GUIDE = (
-    "지원하는 도구의 저장 결과나 내장 예제를 요약할 때 해당 도구의 설치된 스킬 지침을 읽고 "
-    "전용 분석기를 먼저 실행한다. 예제 요청에만 내장 샘플을 쓴다. "
-    "입력이나 도구가 불명확하면 필요한 정보만 묻는다. 개념 설명과 설치 질문에는 실행하지 않는다.\n"
-)
+PROJECT_GUIDE = (ROOT / "docs/korean-project-guide.md").read_text(encoding="utf-8")
 
 
-def check_report(name, report):
+def check_report(name, report, *, fixture=None, expected=None):
     """Require the common report structure, matching input and all fixture checks."""
     case = CASES[name]
-    fixture = ROOT / "skills" / name / "tests" / "fixtures" / case["fixture"]
+    if fixture is None:
+        fixture = ROOT / "skills" / name / "tests" / "fixtures" / case["fixture"]
+    if expected is None:
+        expected = case["expected"] | case.get("checks", {})
     if (not isinstance(report, dict) or report.get("schema_version") != "1.0"
             or not isinstance(report.get("source"), dict) or not isinstance(report.get("summary"), dict)
             or not isinstance(report.get("warnings"), list) or not isinstance(report.get("limitations"), list)):
@@ -40,13 +39,13 @@ def check_report(name, report):
     if (source.get("filename") != fixture.name
             or (source.get("size_bytes"), source.get("sha256")) not in inputs):
         raise ValueError("Unexpected sample")
-    for key, expected in (case["expected"] | case.get("checks", {})).items():
+    for key, target in expected.items():
         value = report["summary"]
         for part in key.split("."):
             if not isinstance(value, dict) or part not in value:
                 raise ValueError(f"Missing {key}")
             value = value[part]
-        if type(value) is not type(expected) or value != expected:
+        if type(value) is not type(target) or value != target:
             raise ValueError(f"Unexpected {key}")
 
 
@@ -59,6 +58,8 @@ def status(record):
     """Keep the strict report check separate from the independent counters."""
     if record["completed"] is not True:
         return "turn failed or incomplete"
+    if any(record.get(key, False) is not False for key in ("wrong_guide", "wrong_run", "wrong_input")):
+        return "skill or input mismatch or unverified"
     if record["direct"] is not False:
         return "sample read before analyzer or order unverified"
     if record["guide"] is not True:

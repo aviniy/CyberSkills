@@ -1,9 +1,9 @@
 ---
 name: wireshark-analysis
-description: 와이어샤크(Wireshark) 기본 예제와 저장된 패킷 목록(CSV·TSV·JSON)에서 TCP·UDP 건수와 전송량을 집계합니다. 단순 집계에도 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize protocols, timing and capture quality in authorized Wireshark or TShark CSV, TSV, JSON, PCAP and PCAPNG files.
+description: Wireshark(와이어샤크) CSV·TSV·JSON 예제·샘플이나 저장된 패킷 목록에서 TCP·UDP 건수와 전송량을 집계할 때 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize protocols, timing and capture quality in authorized Wireshark/TShark exports or saved PCAP and PCAPNG files.
 license: Apache-2.0
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # Wireshark analysis

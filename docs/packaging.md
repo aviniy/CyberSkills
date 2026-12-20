@@ -1,4 +1,4 @@
-# Install CyberSkills 1.0.2
+# Install CyberSkills 1.0.3
 
 Choose one installation mode per project. The plugin makes all ten skills available together. A standalone installation adds only the skills you select. Installing both can leave duplicate choices in the skill picker.
 
@@ -14,12 +14,12 @@ The builder creates a new `dist/` directory and preserves existing directories. 
 
 | Output under `dist/` | Use |
 | --- | --- |
-| `cyberskills-1.0.2.zip` | Portable plugin with [plugin.json](../plugin.json), the Apache-2.0 license and all ten folders under `skills/` at the archive root. |
+| `cyberskills-1.0.3.zip` | Portable plugin with [plugin.json](../plugin.json), the Apache-2.0 license and all ten folders under `skills/` at the archive root. |
 | `marketplace/` | Local Codex catalog and unpacked plugin for installation. |
 | `standalone/<skill-name>.zip` | One complete skill folder with its instructions, scripts, references, template, license, tests and synthetic samples. |
 | `SHA256SUMS` | SHA-256 values for the plugin ZIP and ten standalone ZIPs. |
 
-The [directory submission guide](../submission/README.md) and its preparation script are specific to the original v1.0.0 release ZIP. The script checks that file's SHA-256 and will reject a v1.0.2 build.
+The [directory submission guide](../submission/README.md) and its preparation script are specific to the original v1.0.0 release ZIP. The script checks that file's SHA-256 and will reject a v1.0.3 build.
 
 For a local packaging check, run `python -B -m unittest discover -s tests -p "test_*.py"`. The integration tests build in a temporary directory and compare the packaged analyzers with their standalone copies.
 
@@ -49,6 +49,12 @@ Expand-Archive -LiteralPath ./dist/standalone/autopsy-analysis.zip -DestinationP
 ```
 
 Confirm that `.agents/skills/autopsy-analysis/SKILL.md` exists. Start a new Codex session in the project and select `$autopsy-analysis`. Repeat with another standalone archive only if you need that skill.
+
+## Optional Korean project guidance
+
+For short Korean requests, merge the [guidance snippet](korean-project-guide.md) into the effective `AGENTS.md` of the project where you analyze exports. Keep existing instructions and check for an `AGENTS.override.md` in the same directory. Start a new session. Installing a ZIP does not write project instructions or change personal settings.
+
+For the CLI, compare the default skill list with `codex --disable omit_skill_descriptions` in a separate session if your version supports that feature. This option affects that process. The [evaluation guide](korean-invocation.md) explains how to check actual visibility and avoid duplicated installations.
 
 ## Compare two reports
 

@@ -1,9 +1,9 @@
 ---
 name: ghidra-analysis
-description: 기드라(Ghidra) 기본 예제와 저장된 Program XML에서 섹션별 레코드 수를 집계합니다. 단순 집계에도 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Count records in authorized Ghidra Program XML or SARIF 2.1.0 exports and measure lines in ASCII listings.
+description: Ghidra(기드라) Program XML 예제·샘플이나 저장된 파일에서 인식한 레코드의 총수와 섹션별 건수를 셀 때 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Count records in authorized Program XML or SARIF 2.1.0 exports and lines in ASCII listings.
 license: Apache-2.0
 metadata:
-  version: "0.6.2"
+  version: "0.6.3"
 ---
 
 # Ghidra export analysis

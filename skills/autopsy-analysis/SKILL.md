@@ -1,9 +1,9 @@
 ---
 name: autopsy-analysis
-description: 오토프시(Autopsy) 기본 예제와 저장된 Files - Text CSV·TSV 보고서에서 삭제 표시, 행 수, 총용량을 집계합니다. 단순 집계에도 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize file sizes, deletion flags, hash coverage and timestamps in authorized Autopsy reports.
+description: Autopsy(오토프시) Files - Text CSV·TSV 예제·샘플이나 저장된 보고서에서 삭제 표시 건수, 행 수, 총용량을 집계할 때 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize deletion flags, sizes, hash coverage and timestamps in authorized file reports.
 license: Apache-2.0
 metadata:
-  version: "0.4.2"
+  version: "0.4.3"
 ---
 
 # Autopsy file report analysis
