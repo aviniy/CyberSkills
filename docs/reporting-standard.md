@@ -32,11 +32,13 @@ Export filters can omit records. Limit conclusions to the supplied report. Remed
 
 ## Forensic evidence
 
-Preserve source images and exports without modification. Where available, record the tool version, relevant offsets or record locations, timestamps and time zones. Identify the object and algorithm for each checksum. The SHA-256 computed by either analyzer identifies the supplied export. Independent verification of the evidence requires access to the evidence itself.
+Preserve source images and exports without modification. Where available, record the tool version, relevant offsets or record locations, timestamps and time zones. Identify the object and algorithm for each checksum. The SHA-256 computed by each forensic analyzer identifies the supplied export. Independent verification of the evidence requires access to the evidence itself.
 
 For FTK Imager, compare the acquisition and verification values separately for MD5 and SHA-1. Distinguish missing or malformed values from a mismatch. Treat any verification label as a statement recorded by the tool. Repeated file checksum pairs alone cannot establish that two records refer to the same file.
 
 For Autopsy, distinguish columns omitted from the export from fields left blank in a row. Limit UTC ranges to comparable timestamps and report unresolved time zones separately. File timestamps alone cannot establish who performed an action.
+
+For Volatility 3, report exported roots, total rows and distinct PIDs separately. Filters can change the tree, and several rows can share a PID. Tree depth alone cannot establish process ancestry. Keep UTC ranges separate for each timestamp field and report gaps in coverage. Record the plugin and tool version only when independently supplied.
 
 For tabular exports, report the row count and the coverage of size measurements where available. A deletion marker alone cannot establish recoverability. Record any known limits on acquisition, ingest or export scope before drawing conclusions about missing evidence.
 

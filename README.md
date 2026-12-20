@@ -14,6 +14,7 @@ The workflows use artifacts supplied by the user from authorized environments, i
 | [owasp-zap-analysis](skills/owasp-zap-analysis/SKILL.md) | 0.3.0 | Implemented |
 | [ftk-imager-analysis](skills/ftk-imager-analysis/SKILL.md) | 0.4.0 | Implemented |
 | [autopsy-analysis](skills/autopsy-analysis/SKILL.md) | 0.4.0 | Implemented |
+| [volatility3-analysis](skills/volatility3-analysis/SKILL.md) | 0.5.0 | Implemented |
 
 The Nmap skill reads existing XML results locally. It inventories reported hosts and ports, preserves observed port states and service identification confidence, compares confirmed open ports with an optional local policy, and generates JSON or Markdown.
 
@@ -22,6 +23,8 @@ The Wireshark skill summarizes protocols, IP endpoints, bidirectional IP pairs, 
 The Burp Suite and OWASP ZAP skills summarize saved reports by severity or risk, confidence and availability of remediation guidance. Both produce aggregate reports that omit targets, issue names, HTTP messages and free-text evidence.
 
 The FTK Imager skill compares acquisition and verification checksums recorded in an image summary. It also summarizes file hash lists and directory listings. The Autopsy skill summarizes file metadata, deletion markers and timestamp coverage in exported reports.
+
+The Volatility 3 skill summarizes nested rows in JSON and JSONL exports. It reports field coverage, distinct and repeated process IDs, and time ranges for recognized process and timeline fields.
 
 ## Getting started
 
@@ -127,9 +130,21 @@ python skills/autopsy-analysis/scripts/analyze_autopsy.py skills/autopsy-analysi
 
 The SHA-256 in each report identifies the supplied export. Verifying the underlying evidence requires a separate check.
 
+### Volatility 3 reports
+
+The [Volatility 3 analyzer](skills/volatility3-analysis/SKILL.md) reads a local JSON or JSONL export of up to 16 MiB using the Python standard library. It runs without Volatility 3 or access to the memory image.
+
+```powershell
+python skills/volatility3-analysis/scripts/analyze_volatility3.py skills/volatility3-analysis/tests/fixtures/basic.json --format markdown
+python skills/volatility3-analysis/scripts/analyze_volatility3.py skills/volatility3-analysis/tests/fixtures/basic.jsonl
+python skills/volatility3-analysis/scripts/analyze_volatility3.py skills/volatility3-analysis/tests/fixtures/timeline.json --format markdown
+```
+
+Both basic samples contain two roots and four rows across three levels. Each JSONL record contains a root and its descendants, so two records account for all four rows. The timeline sample shows how the analyzer reports a separate UTC range for each available date field.
+
 ## Install a skill independently
 
-Copy the complete directory for the skill you want into a local project's `.agents/skills/` directory. Keep its original folder name. For example, copy `skills/ftk-imager-analysis` to `.agents/skills/ftk-imager-analysis` and select it with `$ftk-imager-analysis`. You can install `skills/autopsy-analysis` independently in the same way and select it with `$autopsy-analysis`.
+Copy the complete directory for the skill you want into a local project's `.agents/skills/` directory. Keep its original folder name. For example, copy `skills/volatility3-analysis` to `.agents/skills/volatility3-analysis` and select it with `$volatility3-analysis`.
 
 See [OpenAI's documentation for standalone skills](https://learn.chatgpt.com/docs/build-skills) for discovery locations and invocation.
 
@@ -144,6 +159,7 @@ python -m unittest discover -s skills/burp-suite-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/owasp-zap-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/ftk-imager-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/autopsy-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/volatility3-analysis/tests -p "test_*.py"
 ```
 
 The bundled samples are synthetic and use reserved documentation addresses where applicable. Tests process local files offline. Wireshark capture integration tests use TShark when available.

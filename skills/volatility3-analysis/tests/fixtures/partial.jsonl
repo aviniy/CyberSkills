@@ -1,0 +1,5 @@
+
+{"CreateTime": "2025-01-15T19:00:00+09:00", "ExitTime": null, "Handles": 0, "PID": 0, "PPID": 0, "Threads": 0, "Wow64": false, "__children": []}
+{"CreateTime": null, "ExitTime": "2025-01-15T10:20:00", "PID": null, "PPID": null, "__children": []}
+{"CreateTime": "2025-02-30T11:00:00+00:00", "ExitTime": "invalid", "PID": -1, "PPID": true, "__children": []}
+{"Handles": null, "Threads": null, "Wow64": null, "__children": []}

@@ -40,6 +40,8 @@ Test the structured output and the equivalent human-readable report. Tests must 
 
 For FTK Imager, test matching, conflicting and missing verification checksums separately. For Autopsy, vary the selected columns and include timestamps with unresolved time zones. Check that each analyzer hashes the supplied export and omits evidence paths and individual file digests in both output formats.
 
+For Volatility 3, compare summaries of the same nested rows in JSON and JSONL. Check each export's SHA-256 separately. Include repeated PIDs, zero and false values, nulls and timestamps without offsets. Verify that process names, commands and free text stay out of both output formats.
+
 Run the Python standard library test suites from the repository root. With TShark available, the Wireshark suite also checks saved synthetic captures against the local decoder.
 
 ```powershell
@@ -49,6 +51,7 @@ python -m unittest discover -s skills/burp-suite-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/owasp-zap-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/ftk-imager-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/autopsy-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/volatility3-analysis/tests -p "test_*.py"
 ```
 
 Review skill metadata against the [Agent Skills specification](https://agentskills.io/specification). Validate independently after any change to helper scripts, the supported input format, or the reporting contract.
@@ -67,7 +70,7 @@ Use version-appropriate official documentation before adding or changing a workf
 | IDA | [User documentation](https://docs.hex-rays.com/) |
 | Ghidra | [Official documentation](https://ghidra.re/) |
 | x64dbg | [Official documentation](https://help.x64dbg.com/) |
-| Volatility 3 | [CLI documentation](https://volatility3.readthedocs.io/en/stable/vol-cli.html) |
+| Volatility 3 | [CLI documentation](https://volatility3.readthedocs.io/en/stable/vol-cli.html), [JSON and JSONL renderers](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/cli/text_renderer.html#JsonRenderer.render), [TreeGrid](https://volatility3.readthedocs.io/en/stable/volatility3.framework.interfaces.renderers.html#volatility3.framework.interfaces.renderers.TreeGrid) |
 | Autopsy | [Data sources](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/ds_page.html), [reporting](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/reporting_page.html), [data source integrity](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/data_source_integrity_page.html) |
 
 Record the specific tool version or validated format where known. Confirm newly supported options and fields against the relevant documentation before implementing their use.

@@ -17,6 +17,7 @@ CyberSkills/
     ├── ftk-imager-analysis/
     ├── nmap-analysis/
     ├── owasp-zap-analysis/
+    ├── volatility3-analysis/
     └── wireshark-analysis/
         ├── SKILL.md
         ├── LICENSE
@@ -102,6 +103,14 @@ Both skills omit individual evidence paths and per-file digest values from repor
 - [FTK Imager 8.2 User Guide](https://d1kpmuwb7gvu1i.cloudfront.net/Imager/8.2/Exterro%20FTK%20Imager%208.2%20-%20User%20Guide%20.pdf#page=85)
 - [Autopsy reporting](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/reporting_page.html) and [data source integrity](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/data_source_integrity_page.html)
 
+## Volatility 3 implementation
+
+The analyzer reads one local JSON or JSONL export of up to 16 MiB. The [JSON renderer](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/cli/text_renderer.html#JsonRenderer.render) writes an array of root objects. The [JSONL renderer](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/cli/text_renderer.html#JsonLinesRenderer.output_result) writes each root on its own line. Both store nested rows in `__children` arrays.
+
+The analyzer counts roots, total rows and maximum depth, with roots at level one. It summarizes cell coverage across the tree. When recognized fields are present, it also reports distinct and repeated PIDs, parent ID and thread count coverage. UTC ranges are computed separately for each supported timestamp field from [Windows](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/plugins/windows/pslist.html), [Linux](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/plugins/linux/pslist.html) and [macOS](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/plugins/mac/pslist.html) process reports and [Timeliner](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/plugins/timeliner.html).
+
+The report includes the export SHA-256 and omits individual process names, paths, commands and descriptions. The analyzer runs offline without loading a memory image or calling Volatility 3.
+
 ## Future skills
 
 | Skill | Initial input contract |
@@ -109,7 +118,6 @@ Both skills omit individual evidence paths and per-file digest values from repor
 | `ida-analysis` | User-exported listings, MAP files, and available pseudocode |
 | `ghidra-analysis` | Exported XML, SARIF, or text |
 | `x64dbg-analysis` | Exported logs and trace records |
-| `volatility3-analysis` | JSON and JSONL renderer output |
 
 The table defines planned initial formats. Each implementation must validate its format and version assumptions against the vendor's documentation and representative supported data.
 
