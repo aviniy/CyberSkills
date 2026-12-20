@@ -12,12 +12,16 @@ The workflows use artifacts supplied by the user from authorized environments, i
 | [wireshark-analysis](skills/wireshark-analysis/SKILL.md) | 0.2.0 | Implemented |
 | [burp-suite-analysis](skills/burp-suite-analysis/SKILL.md) | 0.3.0 | Implemented |
 | [owasp-zap-analysis](skills/owasp-zap-analysis/SKILL.md) | 0.3.0 | Implemented |
+| [ftk-imager-analysis](skills/ftk-imager-analysis/SKILL.md) | 0.4.0 | Implemented |
+| [autopsy-analysis](skills/autopsy-analysis/SKILL.md) | 0.4.0 | Implemented |
 
 The Nmap skill reads existing XML results locally. It inventories reported hosts and ports, preserves observed port states and service identification confidence, compares confirmed open ports with an optional local policy, and generates JSON or Markdown.
 
 The Wireshark skill summarizes protocols, IP endpoints, bidirectional IP pairs, frame lengths and timing from saved exports or captures. It records the source SHA-256 and flags limitations such as truncated frames and missing timestamps.
 
 The Burp Suite and OWASP ZAP skills summarize saved reports by severity or risk, confidence and availability of remediation guidance. Both produce aggregate reports that omit targets, issue names, HTTP messages and free-text evidence.
+
+The FTK Imager skill compares acquisition and verification checksums recorded in an image summary. It also summarizes file hash lists and directory listings. The Autopsy skill summarizes file metadata, deletion markers and timestamp coverage in exported reports.
 
 ## Getting started
 
@@ -107,9 +111,25 @@ python skills/owasp-zap-analysis/scripts/analyze_zap.py INPUT.json [--format jso
 - **Burp Suite Professional** exports issues as XML. The report counts individual issues and distinct issue types. [Burp Suite skill instructions](skills/burp-suite-analysis/SKILL.md)
 - **OWASP ZAP** exports Traditional JSON reports. The summary counts alert groups and distinct alert references, then compares listed instances with declared counts. [OWASP ZAP skill instructions](skills/owasp-zap-analysis/SKILL.md)
 
+### FTK Imager and Autopsy reports
+
+Both analyzers use the Python standard library to read a local export of up to 16 MiB. They run without the forensic applications, disk images or case databases.
+
+```powershell
+python skills/ftk-imager-analysis/scripts/analyze_ftk.py skills/ftk-imager-analysis/tests/fixtures/basic.txt --format markdown
+python skills/ftk-imager-analysis/scripts/analyze_ftk.py skills/ftk-imager-analysis/tests/fixtures/hashes.csv
+python skills/ftk-imager-analysis/scripts/analyze_ftk.py skills/ftk-imager-analysis/tests/fixtures/listing.tsv
+python skills/autopsy-analysis/scripts/analyze_autopsy.py skills/autopsy-analysis/tests/fixtures/basic.csv --format markdown
+```
+
+- **[FTK Imager](skills/ftk-imager-analysis/SKILL.md)** accepts Image Summary text, file hash CSV and directory listing CSV or TSV. Compare `basic.txt` with `mismatch.txt` and `partial.txt` to see how the analyzer distinguishes a differing SHA-1 from missing verification results.
+- **[Autopsy](skills/autopsy-analysis/SKILL.md)** accepts `Files - Text` reports with English column names and comma or tab separators. The selected columns determine which counts and time ranges are available.
+
+The SHA-256 in each report identifies the supplied export. Verifying the underlying evidence requires a separate check.
+
 ## Install a skill independently
 
-Copy the complete directory for the skill you want into a local project's `.agents/skills/` directory. Keep its original folder name. For example, copy `skills/burp-suite-analysis` to `.agents/skills/burp-suite-analysis` and select it with `$burp-suite-analysis`.
+Copy the complete directory for the skill you want into a local project's `.agents/skills/` directory. Keep its original folder name. For example, copy `skills/ftk-imager-analysis` to `.agents/skills/ftk-imager-analysis` and select it with `$ftk-imager-analysis`. You can install `skills/autopsy-analysis` independently in the same way and select it with `$autopsy-analysis`.
 
 See [OpenAI's documentation for standalone skills](https://learn.chatgpt.com/docs/build-skills) for discovery locations and invocation.
 
@@ -122,9 +142,11 @@ python -m unittest discover -s skills/nmap-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/wireshark-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/burp-suite-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/owasp-zap-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/ftk-imager-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/autopsy-analysis/tests -p "test_*.py"
 ```
 
-The bundled samples are synthetic and use reserved documentation addresses. Tests process local files offline. Wireshark capture integration tests use TShark when available.
+The bundled samples are synthetic and use reserved documentation addresses where applicable. Tests process local files offline. Wireshark capture integration tests use TShark when available.
 
 ## Roadmap
 

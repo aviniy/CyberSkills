@@ -38,6 +38,8 @@ Cover normal inputs, multiple records, missing fields, unexpected values, malfor
 
 Test the structured output and the equivalent human-readable report. Tests must run using bundled fixtures without requiring access to real systems or personal data.
 
+For FTK Imager, test matching, conflicting and missing verification checksums separately. For Autopsy, vary the selected columns and include timestamps with unresolved time zones. Check that each analyzer hashes the supplied export and omits evidence paths and individual file digests in both output formats.
+
 Run the Python standard library test suites from the repository root. With TShark available, the Wireshark suite also checks saved synthetic captures against the local decoder.
 
 ```powershell
@@ -45,6 +47,8 @@ python -m unittest discover -s skills/nmap-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/wireshark-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/burp-suite-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/owasp-zap-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/ftk-imager-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/autopsy-analysis/tests -p "test_*.py"
 ```
 
 Review skill metadata against the [Agent Skills specification](https://agentskills.io/specification). Validate independently after any change to helper scripts, the supported input format, or the reporting contract.
@@ -58,12 +62,12 @@ Use version-appropriate official documentation before adding or changing a workf
 | Nmap | [XML output](https://nmap.org/book/output-formats-xml-output.html), [XML DTD](https://nmap.org/book/nmap-dtd.html), [port states](https://nmap.org/book/man-port-scanning-basics.html) |
 | Burp Suite | [Issue report settings](https://portswigger.net/burp/documentation/desktop/running-scans/reporting/report-settings), [issue classifications](https://portswigger.net/burp/documentation/desktop/running-scans/results/issues) |
 | OWASP ZAP | [Report templates](https://www.zaproxy.org/docs/desktop/addons/report-generation/templates/), [Traditional JSON](https://www.zaproxy.org/docs/desktop/addons/report-generation/report-traditional-json/), [alert classifications](https://www.zaproxy.org/docs/desktop/start/features/alerts/) |
-| FTK Imager | [Product and evidence handling capabilities](https://www.exterro.com/digital-forensics-software/ftk-imager) |
+| FTK Imager | [8.2 User Guide](https://d1kpmuwb7gvu1i.cloudfront.net/Imager/8.2/Exterro%20FTK%20Imager%208.2%20-%20User%20Guide%20.pdf#page=85), [evidence handling capabilities](https://www.exterro.com/digital-forensics-software/ftk-imager) |
 | Wireshark | [Packet exports](https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html), [frame fields](https://www.wireshark.org/docs/dfref/f/frame.html), [timestamps](https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTimestamps.html), [TShark](https://www.wireshark.org/docs/man-pages/tshark.html) |
 | IDA | [User documentation](https://docs.hex-rays.com/) |
 | Ghidra | [Official documentation](https://ghidra.re/) |
 | x64dbg | [Official documentation](https://help.x64dbg.com/) |
 | Volatility 3 | [CLI documentation](https://volatility3.readthedocs.io/en/stable/vol-cli.html) |
-| Autopsy | [Data sources](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/ds_page.html), [reporting](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/reporting_page.html) |
+| Autopsy | [Data sources](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/ds_page.html), [reporting](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/reporting_page.html), [data source integrity](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/data_source_integrity_page.html) |
 
 Record the specific tool version or validated format where known. Confirm newly supported options and fields against the relevant documentation before implementing their use.

@@ -1,0 +1,3 @@
+"Full Path"	"Size"	"Is Deleted"	"Hash Value"	"Last Modified"
+"/lab/report,one.txt"	"24"	""	"0123456789abcdef0123456789abcdef"	"2024-06-01 02:00:00 UTC"
+"/lab/second.txt"	"25"	"yes"	""	"2024-06-01 11:00:00 GMT+09:00"

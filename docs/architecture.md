@@ -12,7 +12,9 @@ CyberSkills/
 ├── .gitignore
 ├── docs/
 └── skills/
+    ├── autopsy-analysis/
     ├── burp-suite-analysis/
+    ├── ftk-imager-analysis/
     ├── nmap-analysis/
     ├── owasp-zap-analysis/
     └── wireshark-analysis/
@@ -84,16 +86,30 @@ The reports also count records that include remediation guidance. The [reporting
 - [Burp Suite XML reports](https://portswigger.net/burp/documentation/desktop/running-scans/reporting/report-settings) and [issue classifications](https://portswigger.net/burp/documentation/desktop/running-scans/results/issues)
 - [ZAP Traditional JSON](https://www.zaproxy.org/docs/desktop/addons/report-generation/report-traditional-json/) and [alert classifications](https://www.zaproxy.org/docs/desktop/start/features/alerts/)
 
+## FTK Imager and Autopsy implementations
+
+Each analyzer processes one local export of up to 16 MiB with the Python standard library. It records the SHA-256 of the export and summarizes metadata without opening evidence images or case databases.
+
+| Skill | Input | Observations |
+| --- | --- | --- |
+| `ftk-imager-analysis` | Image Summary text | Compare recorded MD5 and SHA-1 checksums by algorithm. Track acquisition and verification times and image segment counts. |
+| `ftk-imager-analysis` | File hash list CSV | Count rows, digest coverage and repeated checksum pairs. |
+| `ftk-imager-analysis` | Directory listing CSV or TSV | Count entries, reported sizes, deletion markers and timestamp coverage. |
+| `autopsy-analysis` | Files - Text CSV or TSV | Summarize selected columns, including sizes, deletion markers, MD5 coverage, known status and comparable timestamp ranges. |
+
+Both skills omit individual evidence paths and per-file digest values from reports. The [reporting standard](reporting-standard.md) explains the limits of recorded verification results and file metadata.
+
+- [FTK Imager 8.2 User Guide](https://d1kpmuwb7gvu1i.cloudfront.net/Imager/8.2/Exterro%20FTK%20Imager%208.2%20-%20User%20Guide%20.pdf#page=85)
+- [Autopsy reporting](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/reporting_page.html) and [data source integrity](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/data_source_integrity_page.html)
+
 ## Future skills
 
 | Skill | Initial input contract |
 | --- | --- |
-| `ftk-imager-analysis` | Image verification records and exported file listings |
 | `ida-analysis` | User-exported listings, MAP files, and available pseudocode |
 | `ghidra-analysis` | Exported XML, SARIF, or text |
 | `x64dbg-analysis` | Exported logs and trace records |
 | `volatility3-analysis` | JSON and JSONL renderer output |
-| `autopsy-analysis` | Exported forensic reports and structured case data |
 
 The table defines planned initial formats. Each implementation must validate its format and version assumptions against the vendor's documentation and representative supported data.
 

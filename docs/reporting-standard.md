@@ -32,9 +32,13 @@ Export filters can omit records. Limit conclusions to the supplied report. Remed
 
 ## Forensic evidence
 
-Where supported by a future forensic skill, record the hashed object and algorithm, tool version, relevant offsets or record locations, available timestamps and their time zones, and any incomplete acquisition or analysis steps. Preserve the source image and exported artifacts without modification.
+Preserve source images and exports without modification. Where available, record the tool version, relevant offsets or record locations, timestamps and time zones. Identify the object and algorithm for each checksum. The SHA-256 computed by either analyzer identifies the supplied export. Independent verification of the evidence requires access to the evidence itself.
 
-A case or scan summary is based on the evidence actually available. Incomplete processing limits any conclusion about the presence or absence of a finding.
+For FTK Imager, compare the acquisition and verification values separately for MD5 and SHA-1. Distinguish missing or malformed values from a mismatch. Treat any verification label as a statement recorded by the tool. Repeated file checksum pairs alone cannot establish that two records refer to the same file.
+
+For Autopsy, distinguish columns omitted from the export from fields left blank in a row. Limit UTC ranges to comparable timestamps and report unresolved time zones separately. File timestamps alone cannot establish who performed an action.
+
+For tabular exports, report the row count and the coverage of size measurements where available. A deletion marker alone cannot establish recoverability. Record any known limits on acquisition, ingest or export scope before drawing conclusions about missing evidence.
 
 ## Data minimization
 

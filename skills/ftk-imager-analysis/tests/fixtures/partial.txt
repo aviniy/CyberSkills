@@ -1,0 +1,20 @@
+Created By Exterro® FTK® Imager 8.2.0.17
+Case Information:
+Acquired using: ADI8.2.0.17
+Case Number: SAMPLE-001
+Evidence Number: LAB-01
+Unique Description: Synthetic training image
+Examiner: Sample Reviewer
+Notes: SYNTHETIC_PRIVATE_NOTE
+
+Information for D:\Training\sample.E01:
+[Computed Hashes]
+ MD5 checksum: 0123456789abcdef0123456789abcdef
+SHA1 checksum: 0123456789abcdefabcd0123456789abcdefabcd
+
+Image information:
+Acquisition started: Wed Jan 15 10:00:00 2025
+Acquisition finished: Wed Jan 15 10:02:00 2025
+Segment list:
+ D:\Training\sample.E01
+ D:\Training\sample.E02

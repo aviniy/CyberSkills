@@ -1,0 +1,3 @@
+"Name","Size","Is Deleted","Hash Value","Known Status","File Created","Extra Field"
+"partial.dat","","","","unknown","2024-06-01 13:00:00 CST","ignored text"
+"other.dat","-1","unclear","bad-digest","other-label","2024-02-31 12:00:00 UTC","more text"
