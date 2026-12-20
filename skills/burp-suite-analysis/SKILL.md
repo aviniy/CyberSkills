@@ -3,7 +3,7 @@ name: burp-suite-analysis
 description: Burp Suite(버프 스위트) XML 예제·샘플이나 저장된 보고서에서 이슈 건수와 고유 유형 수를 셀 때 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize issue counts, severity, confidence and remediation coverage in authorized offline reports.
 license: Apache-2.0
 metadata:
-  version: "0.3.3"
+  version: "0.3.4"
 ---
 
 # Burp Suite issue reporting

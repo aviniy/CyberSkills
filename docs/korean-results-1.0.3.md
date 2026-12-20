@@ -24,7 +24,7 @@
 Windows의 개별 설치본과 Codex CLI 0.179.0-alpha.5.1을 사용했다. [회귀 시험 도구](../scripts/korean_study.py)로 질문마다 새 임시 폴더와 읽기 전용 세션을 만들었다. 조건은 질문별로 섞었다. 질문에 스킬 ID나 실행 방법을 넣지 않았다. 파일 지정 시험에만 파일명을 넣었다.
 
 1. **시범 80건**은 v1.0.2 설치본에서 [기존 짧은 표현](../tests/korean_prompts.json) 20개를 네 조건으로 비교했다. A는 기본, B는 임시 프로젝트 지침, C는 설명 표시, D는 지침과 설명 표시를 함께 적용했다. B와 D는 공통 지침의 Windows 단락을 제외했다.
-2. **본시험 120건**은 v1.0.3 설치본에서 A와 D를 각각 도구당 2개 표현으로 3회씩 비교했다. D에서는 [공통 지침](korean-project-guide.md)의 Windows 단락까지 적용했다. 스킬 설명 표시 옵션은 CLI 프로세스 단위로 적용했다.
+2. **본시험 120건**은 v1.0.3 설치본에서 A와 D를 각각 도구당 2개 표현으로 3회씩 비교했다. D에서는 [공통 지침](korean-project-guide-1.0.3.md)의 Windows 단락까지 적용했다. 스킬 설명 표시 옵션은 CLI 프로세스 단위로 적용했다.
 3. **추가 90건**은 D에서 [새 질문](../tests/korean_holdout.json) 60건, 불필요한 실행을 확인하는 대조 질문 20건, 제공 파일 10건으로 나눴다. 제공 파일은 모두 기본 예제와 다른 답이 나오는 합성 자료다.
 
 | 시범 조건 | 시도 | 턴 완료 | 지침 열람 확인 | 열람 미확인 | 분석기 실행 확인 | 실행 미확인 |
@@ -82,4 +82,4 @@ Windows의 개별 설치본과 Codex CLI 0.179.0-alpha.5.1을 사용했다. [회
 
 ## 사용 권장 사항
 
-실제 작업 프로젝트의 지침에 [공통 문구](korean-project-guide.md)를 선택적으로 병합하고 새 세션에서 사용한다. 시험한 CLI에서 설명을 보이려면 해당 실행에만 `codex --disable omit_skill_descriptions`를 적용한다. 설치와 적용 범위는 [설치 안내](packaging.md#optional-korean-project-guidance), 판정과 재개 방법은 [시험 안내](korean-invocation.md)를 참고한다. 분석기 실행을 꼭 확인해야 하는 작업에서는 원하는 스킬과 파일을 명시하고 보고서의 입력과 요약을 확인한다.
+실제 작업 프로젝트의 지침에 [공통 문구](korean-project-guide-1.0.3.md)를 선택적으로 병합하고 새 세션에서 사용한다. 시험한 CLI에서 설명을 보이려면 해당 실행에만 `codex --disable omit_skill_descriptions`를 적용한다. 설치와 적용 범위는 [설치 안내](packaging.md#optional-korean-project-guidance), 판정과 재개 방법은 [시험 안내](korean-invocation.md)를 참고한다. 분석기 실행을 꼭 확인해야 하는 작업에서는 원하는 스킬과 파일을 명시하고 보고서의 입력과 요약을 확인한다.

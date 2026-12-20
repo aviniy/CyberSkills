@@ -1,6 +1,6 @@
 # CyberSkills
 
-CyberSkills 1.0.3 bundles ten independently installable Agent Skills in one [portable plugin](plugin.json). Each skill reads saved cybersecurity tool output and produces a defensive analysis report in JSON or Markdown.
+CyberSkills 1.0.4 bundles ten independently installable Agent Skills in one [portable plugin](plugin.json). Each skill reads saved cybersecurity tool output and produces a defensive analysis report in JSON or Markdown.
 
 Use synthetic samples or sanitized copies of exports you are authorized to analyze. Read the [privacy policy](PRIVACY.md) before selecting a file. It covers restricted inputs, report contents, data retention and support.
 
@@ -10,7 +10,7 @@ Use synthetic samples or sanitized copies of exports you are authorized to analy
 | --- | --- |
 | Use one skill | Copy its complete directory from `skills/` into the target project's `.agents/skills/`. |
 | Use all ten in Codex | Run `python scripts/build_plugin.py` and follow the [local marketplace instructions](docs/packaging.md#install-all-ten-skills). |
-| Distribute the package | The same build produces `dist/cyberskills-1.0.3.zip`, individual ZIPs under `dist/standalone/` and a SHA-256 checksum list. |
+| Distribute the package | The same build produces `dist/cyberskills-1.0.4.zip`, individual ZIPs under `dist/standalone/` and a SHA-256 checksum list. |
 
 Choose one installation mode per project. The [two-report example](docs/packaging.md#compare-two-reports) uses the bundled Autopsy and Volatility 3 skills in a single review. Plugin and individual skill versions are tracked separately.
 
@@ -18,16 +18,16 @@ Choose one installation mode per project. The [two-report example](docs/packagin
 
 | Skill | Version | Status |
 | --- | --- | --- |
-| [nmap-analysis](skills/nmap-analysis/SKILL.md) | 0.1.2 | Implemented |
-| [wireshark-analysis](skills/wireshark-analysis/SKILL.md) | 0.2.2 | Implemented |
-| [burp-suite-analysis](skills/burp-suite-analysis/SKILL.md) | 0.3.2 | Implemented |
-| [owasp-zap-analysis](skills/owasp-zap-analysis/SKILL.md) | 0.3.2 | Implemented |
-| [ftk-imager-analysis](skills/ftk-imager-analysis/SKILL.md) | 0.4.2 | Implemented |
-| [autopsy-analysis](skills/autopsy-analysis/SKILL.md) | 0.4.2 | Implemented |
-| [volatility3-analysis](skills/volatility3-analysis/SKILL.md) | 0.5.2 | Implemented |
-| [ida-analysis](skills/ida-analysis/SKILL.md) | 0.6.2 | Implemented |
-| [ghidra-analysis](skills/ghidra-analysis/SKILL.md) | 0.6.2 | Implemented |
-| [x64dbg-analysis](skills/x64dbg-analysis/SKILL.md) | 0.6.2 | Implemented |
+| [nmap-analysis](skills/nmap-analysis/SKILL.md) | 0.1.4 | Implemented |
+| [wireshark-analysis](skills/wireshark-analysis/SKILL.md) | 0.2.4 | Implemented |
+| [burp-suite-analysis](skills/burp-suite-analysis/SKILL.md) | 0.3.4 | Implemented |
+| [owasp-zap-analysis](skills/owasp-zap-analysis/SKILL.md) | 0.3.4 | Implemented |
+| [ftk-imager-analysis](skills/ftk-imager-analysis/SKILL.md) | 0.4.4 | Implemented |
+| [autopsy-analysis](skills/autopsy-analysis/SKILL.md) | 0.4.4 | Implemented |
+| [volatility3-analysis](skills/volatility3-analysis/SKILL.md) | 0.5.4 | Implemented |
+| [ida-analysis](skills/ida-analysis/SKILL.md) | 0.6.4 | Implemented |
+| [ghidra-analysis](skills/ghidra-analysis/SKILL.md) | 0.6.4 | Implemented |
+| [x64dbg-analysis](skills/x64dbg-analysis/SKILL.md) | 0.6.4 | Implemented |
 
 The Nmap skill reads existing XML results locally. It inventories reported hosts and ports, preserves observed port states and service identification confidence, compares confirmed open ports with an optional local policy, and generates JSON or Markdown.
 
@@ -195,7 +195,7 @@ With a compatible local Codex CLI, run `python -B scripts/verify_codex.py` to ch
 
 Use the [Korean prompt regression guide](docs/korean-invocation.md) to check short requests without naming a skill. Verify which skill was selected, whether its bundled analyzer ran and whether the answer matches the synthetic sample. The [v1.0.2 evaluation](docs/korean-results-1.0.2.md) compares 60 requests per version and explains the limits of the results.
 
-For short Korean requests, use the optional [project guidance](docs/korean-project-guide.md) in the project that contains your exports. See [installation scope](docs/packaging.md#optional-korean-project-guidance) before applying it. The [v1.0.3 study](docs/korean-results-1.0.3.md) distinguishes local checks from observed model behavior.
+For short Korean requests, use the optional [project guidance](docs/korean-project-guide.md) in the project that contains your exports. See [installation scope](docs/packaging.md#optional-korean-project-guidance) before applying it. The [v1.0.4 study](docs/korean-results-1.0.4.md) compares full instruction reads, analyzer runs and end-to-end correctness with the [v1.0.3 results](docs/korean-results-1.0.3.md).
 
 ## Roadmap
 
@@ -211,6 +211,7 @@ For short Korean requests, use the optional [project guidance](docs/korean-proje
 | 1.0.1 | Bundled analyzers take priority for all ten skills, with Korean prompt regression checks |
 | 1.0.2 | Short Korean requests, separate skill selection and analyzer metrics, and a reproducible 60-request evaluation |
 | 1.0.3 | Korean project guidance, description visibility checks, and a 290-case study with separate controls |
+| 1.0.4 | Full instruction verification, Korean answer checks and a paired 290-case study of project guidance |
 
 ## Project documentation
 

@@ -3,7 +3,7 @@ name: ghidra-analysis
 description: Ghidra(기드라) Program XML 예제·샘플이나 저장된 파일에서 인식한 레코드의 총수와 섹션별 건수를 셀 때 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Count records in authorized Program XML or SARIF 2.1.0 exports and lines in ASCII listings.
 license: Apache-2.0
 metadata:
-  version: "0.6.3"
+  version: "0.6.4"
 ---
 
 # Ghidra export analysis

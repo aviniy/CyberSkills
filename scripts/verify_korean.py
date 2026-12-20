@@ -93,7 +93,7 @@ def plan(*, short=False, name=None, seed=102, repeat=None):
             yield key, i, round_no, question
 
 
-def run_case(exe, name, *, question=None, descriptions=False, prefix="", project_guide=False):
+def run_case(exe, name, *, question=None, descriptions=False, prefix="", project_guide=False, skills=None):
     # Keep the answer key and repository outside the working directory.
     flags = ["--disable", "omit_skill_descriptions"] if descriptions else []
     prompt = prefix + (question or CASES[name]["prompt"])
@@ -109,11 +109,11 @@ def run_case(exe, name, *, question=None, descriptions=False, prefix="", project
         except subprocess.TimeoutExpired as exc:
             if not exc.stdout:
                 raise
-            return read_events(name, exc.stdout, interrupted=True)
-    return read_events(name, result.stdout, interrupted=bool(result.returncode))
+            return read_events(name, exc.stdout, interrupted=True, skills=skills, cwd=work)
+    return read_events(name, result.stdout, interrupted=bool(result.returncode), skills=skills, cwd=work)
 
 
-def read_events(name, stdout, *, interrupted=False):
+def read_events(name, stdout, *, interrupted=False, skills=None, cwd=None):
     """Preserve observations from valid events even when the stream ends early."""
     events = []
     for line in stdout.splitlines():
@@ -128,7 +128,11 @@ def read_events(name, stdout, *, interrupted=False):
             interrupted = True
             break
         events.append(event)
-    evidence = measure(name, events)
+    if skills is None:
+        evidence = measure(name, events)
+    else:
+        from korean_evidence import assess
+        evidence = assess(name, events, skills=skills, cwd=cwd)
     if interrupted:
         evidence["completed"] = False
     return evidence
@@ -150,6 +154,8 @@ def main():
     parser.add_argument("--live", action="store_true",
                         help="Send real Codex requests using your account. May consume quota.")
     parser.add_argument("--case", choices=sorted(CASES), help="Run one skill's cases.")
+    parser.add_argument("--skills", type=Path, default=Path.home() / ".agents" / "skills",
+                        help="Installed standalone skills used to verify full reads and executable paths.")
     parser.add_argument("--short", action="store_true", help="Two short variants per skill, three rounds.")
     parser.add_argument("--repeat", type=int, help="Override rounds per question.")
     parser.add_argument("--seed", type=int, default=102, help="Order of short questions.")
@@ -174,11 +180,17 @@ def main():
     if not exe:
         print("Codex CLI is required for --live.", file=sys.stderr)
         return 2
+    from korean_evidence import installation
+    skills = args.skills.absolute()
+    try:
+        installation(skills, names={row[0] for row in trials})
+    except (OSError, ValueError):
+        parser.error("Check the requested standalone installation and --skills path.")
     records = []
     for index, (name, variant, round_no, question) in enumerate(trials, 1):
         try:
             record = run_case(exe, name, question=question, descriptions=args.with_descriptions,
-                              prefix=args.prefix, project_guide=args.project_guide)
+                              prefix=args.prefix, project_guide=args.project_guide, skills=skills)
         except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError):
             record = {key: None for key in ("guide", "ran", "direct", "report", "completed")}
         records.append(record)

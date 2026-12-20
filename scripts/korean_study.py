@@ -2,6 +2,7 @@
 """Plan or evaluate the Korean study. Only --live sends questions to a model."""
 
 import argparse
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -19,9 +20,10 @@ from uuid import uuid4
 
 from build_plugin import ROOT, SKILLS
 from korean_events import inspect_events
-from verify_korean import CASES, PROJECT_GUIDE, check_report, plan, status
+from verify_korean import CASES, check_report, plan, status
 
 
+PROJECT_GUIDE = (ROOT / "docs/korean-project-guide-1.0.3.md").read_text(encoding="utf-8")
 EXTRA = json.loads((ROOT / "tests/korean_holdout.json").read_bytes())
 FILE_VALUES = {
     "autopsy": (2,), "burp": (2,), "ftk": ("match", "mismatch"), "ghidra": (5,),
@@ -197,8 +199,10 @@ def output_checks(trial, path, events):
         if (item.get("type") != "command_execution" or item.get("status") != "completed"
                 or type(item.get("exit_code")) is not int or item["exit_code"] != 0):
             continue
-        text = (item.get("aggregated_output") or "").replace("\r", "")
-        command = (item.get("command") or "").lower()
+        if not isinstance(item.get("aggregated_output"), str) or not isinstance(item.get("command"), str):
+            continue
+        text = item["aggregated_output"].replace("\r", "")
+        command = item["command"].lower()
         if "skill.md" in command and guide in text:
             body = True
         if f"analyze_{SKILLS[trial.name][0]}.py" in command:
@@ -210,8 +214,10 @@ def output_checks(trial, path, events):
     return {"guide_body": body, "report_output": report}
 
 
-def grade(trial, path, stdout, interrupted=False):
+def grade(trial, path, stdout, interrupted=False, *, evidence=None):
     events, answer = [], ""
+    answer_index = None
+    started = False
     for line in stdout.splitlines():
         if not line.strip():
             continue
@@ -223,12 +229,20 @@ def grade(trial, path, stdout, interrupted=False):
         if not isinstance(event, dict) or not isinstance(event.get("item", {}), dict):
             interrupted = True
             break
+        if evidence is not None and event.get("type") == "turn.started":
+            if started or any(e.get("type") in ("item.started", "item.completed") for e in events):
+                interrupted = True
+                break
+            started = True
         item = event.get("item", {})
         if (event.get("type") == "item.completed" and item.get("type") == "agent_message"
                 and item.get("phase") in (None, "final_answer", "final")):
+            answer_index = len(events)
             answer = item.get("text") if isinstance(item.get("text"), str) else ""
         events.append(event)
-        if event.get("type") in {"turn.completed", "turn.failed"}:
+        if (event.get("type") in {"turn.completed", "turn.failed"}
+                or (evidence is not None and event.get("type") in
+                    {"turn.cancelled", "turn.canceled", "turn.aborted", "turn.interrupted"})):
             break
     record = inspect_events(trial.name, events, tool=SKILLS[trial.name][0],
                             fixture=CASES[trial.name]["fixture"], input_path=path,
@@ -248,6 +262,21 @@ def grade(trial, path, stdout, interrupted=False):
                                   and record["failed_run"] is False and not record["cancelled"])
     else:
         record["strict"] = status(record) == "ok" and record["answer"] is True
+    if evidence is not None:
+        from korean_answer import answer_match as answer104
+        from korean_evidence import assess
+        skills, cwd = evidence
+        legacy = {key: record.get(key) for key in ("guide", "guide_first", "ran", "report", "strict", "answer")}
+        graded = assess(trial.name, events, skills=skills, cwd=cwd, input_path=path,
+                        verify=lambda report: verify(trial, path, report))
+        graded["completed"] = record["completed"]
+        graded["answer"] = answer104(trial, answer) if graded["completed"] else None
+        if trial.group != "negative":
+            after_report = (answer_index is not None and graded["run_end"] is not None
+                            and answer_index > graded["run_end"])
+            graded["strict"] = (status(graded) == "ok" and after_report
+                                and graded["answer"] is True and not graded["cancelled"])
+        record.update(graded, legacy=legacy)
     return record
 
 
@@ -266,7 +295,7 @@ def study_env():
     return {k: v for k, v in os.environ.items() if k.upper() in allowed}
 
 
-def live(exe, trial, folder, env, path):
+def live(exe, trial, folder, env, path, evidence=None):
     sandbox = ["-c", 'windows.sandbox="unelevated"'] if os.name == "nt" else []
     cmd = [exe, "exec", *trial.flags, *sandbox, "--ephemeral", "--sandbox", "read-only",
            "--no-subagents", "--skip-git-repo-check", "--json", "-"]
@@ -275,8 +304,8 @@ def live(exe, trial, folder, env, path):
         result = subprocess.run(cmd, cwd=folder, env=env, capture_output=True, timeout=180,
                                 input=prompt.encode("utf-8"))
     except subprocess.TimeoutExpired as exc:
-        return dict(grade(trial, path, exc.stdout or b"", interrupted=True), timeout=True)
-    return grade(trial, path, result.stdout, interrupted=bool(result.returncode))
+        return dict(grade(trial, path, exc.stdout or b"", interrupted=True, evidence=evidence), timeout=True)
+    return grade(trial, path, result.stdout, interrupted=bool(result.returncode), evidence=evidence)
 
 
 @contextmanager
@@ -301,7 +330,7 @@ def workspace(trial):
         folder.rmdir()
 
 
-def run_trial(index, trial, *, exe, env, mode, skills):
+def run_trial(index, trial, *, exe, env, mode, skills, version=103):
     record = dict(index=index, group=trial.group, condition=trial.condition, mode=mode, skill=trial.name,
                   variant=trial.variant, repeat=trial.repeat)
     try:
@@ -313,7 +342,7 @@ def run_trial(index, trial, *, exe, env, mode, skills):
             if mode == "offline":
                 record.update(dry_check(trial, path))
             else:
-                record.update(live(exe, trial, folder, env, path))
+                record.update(live(exe, trial, folder, env, path, (skills, folder) if version == 104 else None))
     except (OSError, ValueError, TypeError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
         record.update(error=type(exc).__name__)
     return record
@@ -339,6 +368,40 @@ def totals(records):
                 summary[f + "_95"] = len(block) == 60 and counts[f] >= 57 and all(
                     per_tool[name] >= 5 for name in SKILLS)
         yield summary
+
+
+def comparisons(records):
+    """Pair by the actual prompt block. Keep historical scoring separate from new behavior."""
+    blocks = {}
+    for record in records:
+        group = record["group"]
+        if record["mode"] != "live" or group not in ("comparison", "holdout"):
+            continue
+        pair = (record["skill"], record["variant"], record["repeat"])
+        block = blocks.setdefault((group, record["condition"]), {})
+        if pair in block:
+            raise ValueError("Repeated question block")
+        block[pair] = record
+
+    def changes(key, before, after):
+        pairs = [(before[p].get(key) is True, after[p].get(key) is True) for p in after]
+        return {"gained": pairs.count((False, True)), "lost": pairs.count((True, False)),
+                "both": pairs.count((True, True)), "neither": pairs.count((False, False))}
+
+    for (group, condition), after in sorted(blocks.items()):
+        if len(after) != 60:
+            continue
+        sources = {}
+        if all("legacy" in row for row in after.values()):
+            sources["same_stream"] = {p: r["legacy"] for p, r in after.items()}
+        if group == "comparison" and condition == "E":
+            for baseline in ("A", "D"):
+                other = blocks.get((group, baseline), {})
+                if other.keys() == after.keys():
+                    sources[baseline] = other
+        for source, before in sources.items():
+            yield dict(group=group, condition=condition, baseline=source, pairs=len(after),
+                       **{key: changes(key, before, after) for key in ("guide", "ran", "strict")})
 
 
 def passed(summary):
@@ -382,7 +445,7 @@ def save_record(directory, record):
         json.dump(record, stream, ensure_ascii=False)
 
 
-def restore(directory, selected, mode):
+def restore(directory, selected, mode, study_id=None):
     """Only skip completed collection attempts from the same plan, including failed turns."""
     directory.mkdir(exist_ok=True, parents=True)
     records, pending = [], []
@@ -396,7 +459,8 @@ def restore(directory, selected, mode):
         record = json.loads(source.read_bytes())
         identity = (index, t.group, t.condition, mode, t.name, t.variant, t.repeat)
         keys = ("index", "group", "condition", "mode", "skill", "variant", "repeat")
-        if not isinstance(record, dict) or tuple(record.get(k) for k in keys) != identity:
+        if (not isinstance(record, dict) or tuple(record.get(k) for k in keys) != identity
+                or record.get("study_id") != study_id):
             raise ValueError(f"Checkpoint differs from trial {index}")
         records.append(record)
     return records, pending
@@ -404,19 +468,34 @@ def restore(directory, selected, mode):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--study", type=int, choices=(103, 104), default=103)
     parser.add_argument("--checkpoint", type=Path,
                         help="Store sanitized JSON records here and skip existing attempts on resume.")
     parser.add_argument("--phase", choices=("pilot", "confirm", "all"), default="all")
     parser.add_argument("--candidate", choices=("B", "C", "D"), default="B")
-    parser.add_argument("--seed", type=int, default=103)
+    parser.add_argument("--seed", type=int)
     parser.add_argument("--jobs", type=int, choices=range(1, 7), default=1)
-    parser.add_argument("--skills", type=Path, default=ROOT / "skills",
+    parser.add_argument("--skills", type=Path,
                         help="Reference skill metadata directory for the selected installation.")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--offline", action="store_true", help="Check prompt inputs and reference reports locally.")
     group.add_argument("--live", action="store_true", help="Run real requests with a dedicated logged-in CLI.")
     args = parser.parse_args()
-    selected = [(i, row) for i, row in enumerate(study(args.candidate, args.seed), 1)
+    if args.seed is None:
+        args.seed = args.study
+    if args.skills is None:
+        args.skills = Path.home() / ".agents" / "skills" if args.study == 104 else ROOT / "skills"
+    args.skills = args.skills.absolute()
+    study_id = None
+    if args.study == 104:
+        from korean_plan104 import study104
+        schedule = list(study104(args.seed))
+        args.candidate = "E"
+        signature = [(t.group, t.condition, t.name, t.question, t.guide if t.guided else "") for t in schedule]
+        study_id = "104-" + sha256(json.dumps(signature).encode()).hexdigest()[:16]
+    else:
+        schedule = list(study(args.candidate, args.seed))
+    selected = [(i, row) for i, row in enumerate(schedule, 1)
                 if args.phase == "all" or (args.phase == "pilot") == (row.group == "pilot")]
     if not (args.offline or args.live):
         print(json.dumps({f"{g}/{c}": n for (g, c), n in
@@ -426,7 +505,10 @@ def main():
     if not exe:
         parser.error("Codex CLI required")
     mode = "live" if args.live else "offline"
-    records, pending = restore(args.checkpoint, selected, mode) if args.checkpoint else ([], selected)
+    if args.study == 104:
+        from korean_evidence import installation
+        installation(args.skills)
+    records, pending = restore(args.checkpoint, selected, mode, study_id) if args.checkpoint else ([], selected)
     with tempfile.TemporaryDirectory(prefix="korean-config-") as temp:
         if args.live:
             home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
@@ -445,7 +527,10 @@ def main():
                               candidate=args.candidate)), flush=True)
 
         def run(pair):
-            return run_trial(*pair, exe=exe, env=env, mode=mode, skills=args.skills)
+            record = run_trial(*pair, exe=exe, env=env, mode=mode, skills=args.skills, version=args.study)
+            if study_id:
+                record["study_id"] = study_id
+            return record
 
         def save(row):
             if args.checkpoint:
@@ -460,7 +545,11 @@ def main():
     summaries = list(totals(records))
     for summary in summaries:
         print(json.dumps(summary))
-    return 0 if all(map(passed, summaries)) else 1
+    if args.study == 104:
+        for item in comparisons(records):
+            print(json.dumps(item))
+    return 0 if all(passed(row) for row in summaries
+                    if not (args.study == 104 and row["condition"] == "D" and row["group"] == "comparison")) else 1
 
 
 if __name__ == "__main__":

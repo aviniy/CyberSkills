@@ -3,7 +3,7 @@ name: volatility3-analysis
 description: Volatility 3(볼라틸리티 3) JSON·JSONL 예제·샘플이나 저장된 결과에서 자식을 포함한 전체 행 수와 최상위 행 수를 셀 때 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize nested rows, field coverage and UTC ranges in authorized Volatility3 renderer exports.
 license: Apache-2.0
 metadata:
-  version: "0.5.3"
+  version: "0.5.4"
 ---
 
 # Volatility 3 report analysis

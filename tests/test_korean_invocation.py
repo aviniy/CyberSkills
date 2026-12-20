@@ -27,7 +27,8 @@ DONE = {"type": "turn.completed"}
 
 class KoreanInvocationTests(unittest.TestCase):
     def test_short_live_plan_passes_only_each_question_and_keeps_missing_runs(self):
-        with patch.object(sys, "argv", ["verify_korean.py", "--short", "--live"]), \
+        with patch.object(sys, "argv", ["verify_korean.py", "--short", "--live",
+                                        "--skills", str(ROOT / "skills")]), \
                 patch.object(korean.shutil, "which", return_value="codex"), \
                 patch.object(korean.subprocess, "run") as run, redirect_stdout(StringIO()) as output:
             run.side_effect = subprocess.TimeoutExpired("codex", 180)

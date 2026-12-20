@@ -3,7 +3,7 @@ name: ftk-imager-analysis
 description: FTK Imager(FTK 이미저) 이미지 요약 TXT 예제·샘플이나 저장된 보고서에서 취득·검증 해시 일치 여부와 조각 수를 확인할 때 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Compare recorded Image Summary checksums or summarize authorized CSV/TSV hash lists and directory listings.
 license: Apache-2.0
 metadata:
-  version: "0.4.3"
+  version: "0.4.4"
 ---
 
 # FTK Imager report analysis

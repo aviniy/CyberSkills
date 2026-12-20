@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import re
 import stat
 import sys
 import tempfile
@@ -42,6 +43,17 @@ class BuilderTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             builder.build(ROOT, self.release)
         self.assertEqual((self.release / "SHA256SUMS").read_bytes(), original)
+
+    def test_documented_versions_match_packages(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(self.bundle, readme)
+        self.assertIn(self.bundle, (ROOT / "docs/packaging.md").read_text(encoding="utf-8"))
+        for name in builder.SKILLS:
+            with self.subTest(skill=name):
+                guide = self.source / "skills" / name / "SKILL.md"
+                header = guide.read_text(encoding="utf-8").split("\n---\n", 1)[0]
+                version, = re.findall(r'^  version: "(\d+\.\d+\.\d+)"$', header, re.M)
+                self.assertIn(f"(skills/{name}/SKILL.md) | {version} |", readme)
 
     def test_inconsistent_skill_name_prevents_partial_release(self):
         skill = self.source / "skills/x64dbg-analysis/SKILL.md"
