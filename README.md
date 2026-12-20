@@ -1,6 +1,6 @@
 # CyberSkills
 
-CyberSkills 1.0.0 bundles ten independently installable Agent Skills in one [portable plugin](plugin.json). Each skill reads saved cybersecurity tool output and produces a defensive analysis report in JSON or Markdown.
+CyberSkills 1.0.1 bundles ten independently installable Agent Skills in one [portable plugin](plugin.json). Each skill reads saved cybersecurity tool output and produces a defensive analysis report in JSON or Markdown.
 
 Use synthetic samples or sanitized copies of exports you are authorized to analyze. Read the [privacy policy](PRIVACY.md) before selecting a file. It covers restricted inputs, report contents, data retention and support.
 
@@ -10,7 +10,7 @@ Use synthetic samples or sanitized copies of exports you are authorized to analy
 | --- | --- |
 | Use one skill | Copy its complete directory from `skills/` into the target project's `.agents/skills/`. |
 | Use all ten in Codex | Run `python scripts/build_plugin.py` and follow the [local marketplace instructions](docs/packaging.md#install-all-ten-skills). |
-| Distribute the package | The same build produces `dist/cyberskills-1.0.0.zip`, individual ZIPs under `dist/standalone/` and a SHA-256 checksum list. |
+| Distribute the package | The same build produces `dist/cyberskills-1.0.1.zip`, individual ZIPs under `dist/standalone/` and a SHA-256 checksum list. |
 
 Choose one installation mode per project. The [two-report example](docs/packaging.md#compare-two-reports) uses the bundled Autopsy and Volatility 3 skills in a single review. Plugin and individual skill versions are tracked separately.
 
@@ -18,16 +18,16 @@ Choose one installation mode per project. The [two-report example](docs/packagin
 
 | Skill | Version | Status |
 | --- | --- | --- |
-| [nmap-analysis](skills/nmap-analysis/SKILL.md) | 0.1.0 | Implemented |
-| [wireshark-analysis](skills/wireshark-analysis/SKILL.md) | 0.2.0 | Implemented |
-| [burp-suite-analysis](skills/burp-suite-analysis/SKILL.md) | 0.3.0 | Implemented |
-| [owasp-zap-analysis](skills/owasp-zap-analysis/SKILL.md) | 0.3.0 | Implemented |
-| [ftk-imager-analysis](skills/ftk-imager-analysis/SKILL.md) | 0.4.0 | Implemented |
-| [autopsy-analysis](skills/autopsy-analysis/SKILL.md) | 0.4.0 | Implemented |
-| [volatility3-analysis](skills/volatility3-analysis/SKILL.md) | 0.5.0 | Implemented |
-| [ida-analysis](skills/ida-analysis/SKILL.md) | 0.6.0 | Implemented |
-| [ghidra-analysis](skills/ghidra-analysis/SKILL.md) | 0.6.0 | Implemented |
-| [x64dbg-analysis](skills/x64dbg-analysis/SKILL.md) | 0.6.0 | Implemented |
+| [nmap-analysis](skills/nmap-analysis/SKILL.md) | 0.1.1 | Implemented |
+| [wireshark-analysis](skills/wireshark-analysis/SKILL.md) | 0.2.1 | Implemented |
+| [burp-suite-analysis](skills/burp-suite-analysis/SKILL.md) | 0.3.1 | Implemented |
+| [owasp-zap-analysis](skills/owasp-zap-analysis/SKILL.md) | 0.3.1 | Implemented |
+| [ftk-imager-analysis](skills/ftk-imager-analysis/SKILL.md) | 0.4.1 | Implemented |
+| [autopsy-analysis](skills/autopsy-analysis/SKILL.md) | 0.4.1 | Implemented |
+| [volatility3-analysis](skills/volatility3-analysis/SKILL.md) | 0.5.1 | Implemented |
+| [ida-analysis](skills/ida-analysis/SKILL.md) | 0.6.1 | Implemented |
+| [ghidra-analysis](skills/ghidra-analysis/SKILL.md) | 0.6.1 | Implemented |
+| [x64dbg-analysis](skills/x64dbg-analysis/SKILL.md) | 0.6.1 | Implemented |
 
 The Nmap skill reads existing XML results locally. It inventories reported hosts and ports, preserves observed port states and service identification confidence, compares confirmed open ports with an optional local policy, and generates JSON or Markdown.
 
@@ -193,6 +193,8 @@ The bundled samples are synthetic and use reserved documentation addresses where
 
 With a compatible local Codex CLI, run `python -B scripts/verify_codex.py` to check discovery in temporary profiles. For individual test commands see the [development guide](docs/development-guide.md#validation).
 
+Use the [Korean prompt regression guide](docs/korean-invocation.md) to check short requests without naming a skill. Verify which skill was selected, whether its bundled analyzer ran and whether the answer matches the synthetic sample.
+
 ## Roadmap
 
 | Release | Skills and milestones |
@@ -204,6 +206,7 @@ With a compatible local Codex CLI, run `python -B scripts/verify_codex.py` to ch
 | 0.5.0 | Volatility 3 |
 | 0.6.0 | IDA, Ghidra, x64dbg |
 | 1.0.0 | Integrated validation, standalone archives and portable Codex plugin |
+| 1.0.1 | Bundled analyzers take priority for all ten skills, with Korean prompt regression checks |
 
 ## Project documentation
 

@@ -24,7 +24,7 @@ class SubmissionTests(unittest.TestCase):
         cls.work = Path(temp.name)
         folder = cls.work / "release"
         cls.source = folder / build_plugin.build(ROOT, folder)
-        # ZIP compression can vary across platforms. Pin this suite to its local fixture.
+        # Exercise the transformation on the current build. Production still pins the v1.0.0 ZIP.
         cls.fixture_digest = sha256(cls.source.read_bytes()).hexdigest()
 
     def test_reject_non_release_input(self):
@@ -49,7 +49,9 @@ class SubmissionTests(unittest.TestCase):
             self.assertIsNone(candidate.testzip())
             self.assertEqual(set(candidate.namelist()), set(original.namelist()) | set(submission.ICONS.values()))
             self.assertEqual((dest / "plugin.json").read_bytes(), candidate.read("plugin.json"))
-            ext = json.loads(candidate.read("plugin.json"))["extensions"]["com.openai"]
+            manifest = json.loads(candidate.read("plugin.json"))
+            self.assertEqual(manifest["version"], json.loads(original.read("plugin.json"))["version"])
+            ext = manifest["extensions"]["com.openai"]
             self.assertIs(ext["requires_local_executor"], True)
             self.assertNotIn("privacyPolicyURL", ext["interface"])
             for key, name in submission.ICONS.items():

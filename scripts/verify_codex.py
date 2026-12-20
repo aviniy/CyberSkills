@@ -15,6 +15,9 @@ from zipfile import ZipFile
 from build_plugin import MARKETPLACE, ROOT, SKILLS, build
 
 
+VERSION = json.loads((ROOT / "plugin.json").read_bytes())["version"]
+
+
 def isolated_env(home):
     """Keep the CLI's configuration, caches and database inside this run."""
     state = home / ".codex"
@@ -69,7 +72,7 @@ def list_skills(exe, cwd, env, projects):
         reader.start()
         try:
             request(0, "initialize", {
-                "clientInfo": {"name": "cyberskills_check", "title": "CyberSkills Check", "version": "1.0.0"},
+                "clientInfo": {"name": "cyberskills_check", "title": "CyberSkills Check", "version": VERSION},
             })
             send({"method": "initialized", "params": {}})
             return request(1, "skills/list", {
@@ -92,10 +95,17 @@ def verify_discovery(exe, cwd, env, projects):
     for row in rows:
         project = Path(row["cwd"])
         expected = projects[project]
-        found = [
-            skill for skill in row["skills"]
-            if skill["name"] in SKILLS or skill["name"].startswith("cyberskills:")
-        ]
+        found = []
+        for skill in row["skills"]:
+            name = skill["name"]
+            if name not in SKILLS and not name.startswith("cyberskills:"):
+                continue
+            # Windows can still discover the real user's skills under a temporary HOME.
+            if name in SKILLS and skill.get("scope") == "user":
+                personal = Path.home() / ".agents" / "skills" / name / "SKILL.md"
+                if Path(skill["path"]).resolve() == personal.resolve() and expected.get(name) != personal:
+                    continue
+            found.append(skill)
         if row.get("errors") or len(found) != len(expected) or {s["name"] for s in found} != set(expected):
             raise RuntimeError(f"Unexpected skill set or discovery errors in {project.name}.")
         for skill in found:
@@ -131,6 +141,8 @@ def verify_bundle(exe, work, release):
     identity = f"cyberskills@{MARKETPLACE}"
     plugin("marketplace", "add", str(release / "marketplace"))
     installed = plugin("add", identity)
+    if installed["version"] != VERSION:
+        raise RuntimeError("The installed plugin version differs from the source manifest.")
     cached = Path(installed["installedPath"]).resolve()
     if not cached.is_relative_to(Path(env["CODEX_HOME"]).resolve()):
         raise RuntimeError("Unexpected plugin cache path.")

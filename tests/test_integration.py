@@ -12,6 +12,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = json.loads((ROOT / "plugin.json").read_bytes())["version"]
+BUNDLE = f"cyberskills-{VERSION}.zip"
 PYTHON = [sys.executable, "-I", "-S", "-B"]
 # Each example uses only the standard library, including the Wireshark CSV case.
 CASES = {
@@ -65,7 +67,7 @@ class ReleaseIntegrationTests(unittest.TestCase):
             cwd=cls.cwd, check=True, capture_output=True, timeout=60,
         )
         cls.bundle = work / "unpacked"
-        extract(cls.output / "cyberskills-1.0.0.zip", cls.bundle)
+        extract(cls.output / BUNDLE, cls.bundle)
         cls.marketplace = cls.output / "marketplace"
         cls.local = cls.marketplace / "plugins/cyberskills"
         cls.standalone = {}
@@ -75,7 +77,7 @@ class ReleaseIntegrationTests(unittest.TestCase):
             cls.standalone[name] = discovery / name
 
     def test_checksums_cover_all_archives(self):
-        expected = {"cyberskills-1.0.0.zip", *(f"standalone/{name}.zip" for name in CASES)}
+        expected = {BUNDLE, *(f"standalone/{name}.zip" for name in CASES)}
         self.assertEqual({p for p in files(self.output) if p.endswith(".zip")}, expected)
         lines = (self.output / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(lines), len(expected))
@@ -90,7 +92,7 @@ class ReleaseIntegrationTests(unittest.TestCase):
     def test_plugin_and_local_marketplace(self):
         manifest = json.loads((self.bundle / "plugin.json").read_bytes())
         self.assertEqual(manifest["name"], "cyberskills")
-        self.assertEqual(manifest["version"], "1.0.0")
+        self.assertEqual(manifest["version"], VERSION)
         self.assertEqual(manifest["license"], "Apache-2.0")
         catalog = json.loads((self.marketplace / ".agents/plugins/marketplace.json").read_bytes())
         self.assertEqual(catalog["name"], "cyberskills-local")

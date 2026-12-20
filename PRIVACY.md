@@ -1,6 +1,6 @@
 # CyberSkills privacy policy
 
-This policy covers the CyberSkills 1.0.0 plugin and its ten standalone skills, maintained by [aviniy](https://github.com/aviniy).
+This policy covers versions 1.0.0 and 1.0.1 of the CyberSkills plugin and its ten standalone skills, maintained by [aviniy](https://github.com/aviniy).
 
 ## Before you use a skill
 
