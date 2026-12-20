@@ -1,0 +1,28 @@
+{
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "CyberSkills",
+    "shortDescription": "Review saved security reports",
+    "longDescription": "Turn saved security and forensic exports into JSON or Markdown summaries. Check file verification results, compare timestamp coverage and see which fields are missing. Each report identifies the source by filename and SHA-256.\n\nSupports selected exports from Nmap, Wireshark, Burp Suite, OWASP ZAP, FTK Imager, Autopsy, Volatility 3, IDA, Ghidra and x64dbg. The scripts read local files. They do not run live scans or execute analyzed programs. Requires desktop Python 3.10 or later and, for saved PCAP or PCAPNG files, TShark.\n\nOnly use authorized synthetic or pre-sanitized copies. Exclude credentials, authentication secrets, payment card data, protected health information, government IDs and other sensitive personal data. Reports can include IP addresses, hostnames and timestamps. Your assistant provider may process files and tool output.",
+    "developerName": "aviniy",
+    "category": "Security",
+    "websiteURL": "https://github.com/aviniy/CyberSkills",
+    "supportURL": "https://github.com/aviniy/CyberSkills/issues",
+    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/composer-icon.svg",
+    "defaultPrompt": [
+      "Use the bundled Autopsy basic.csv sample to summarize file counts, deleted entries and total bytes.",
+      "Check the acquisition and verification hashes in my sanitized FTK Imager summary. Explain any differences.",
+      "Compare timestamp coverage in my sanitized Autopsy and Volatility 3 exports. Report each source separately."
+    ]
+  },
+  "publication": {
+    "release_notes": "Ten skills summarize saved security and forensic exports and include synthetic examples. The directory package adds desktop requirements, input privacy guidance and listing icons.",
+    "translations": {
+      "ko-KR": {
+        "subtitle": "저장된 보안 및 포렌식 결과 분석",
+        "description": "저장된 보안 및 포렌식 결과를 JSON이나 Markdown으로 요약합니다. 파일 검증 결과와 시간 기록 범위, 누락된 필드를 확인하고 출처별 파일명과 SHA-256을 기록합니다.\n\nNmap, Wireshark, Burp Suite, OWASP ZAP, FTK Imager, Autopsy, Volatility 3, IDA, Ghidra, x64dbg의 일부 내보내기 형식을 지원합니다. 로컬 파일을 읽으며 실시간 스캔이나 분석 대상 프로그램 실행은 하지 않습니다. 데스크톱에 Python 3.10 이상이 필요하며 PCAP과 PCAPNG를 읽으려면 TShark도 필요합니다.\n\n권한이 있는 합성 자료나 민감정보를 미리 제거한 사본만 사용하세요. 인증 정보와 비밀값, 결제 카드 정보, 보호 대상 건강 정보, 정부 발급 식별자와 기타 민감한 개인정보는 제외하세요. 보고서에 IP 주소, 호스트 이름과 시각이 포함될 수 있습니다. 사용 중인 어시스턴트 제공자가 파일과 도구 출력을 처리할 수 있습니다."
+      }
+    }
+  }
+}

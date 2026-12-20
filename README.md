@@ -2,7 +2,7 @@
 
 CyberSkills 1.0.0 bundles ten independently installable Agent Skills in one [portable plugin](plugin.json). Each skill reads saved cybersecurity tool output and produces a defensive analysis report in JSON or Markdown.
 
-The workflows use artifacts supplied by the user from authorized environments, including lab results and digital forensic evidence.
+Use synthetic samples or sanitized copies of exports you are authorized to analyze. Read the [privacy policy](PRIVACY.md) before selecting a file. It covers restricted inputs, report contents, data retention and support.
 
 ## Choose an installation
 
