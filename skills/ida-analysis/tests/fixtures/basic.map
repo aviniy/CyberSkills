@@ -1,0 +1,8 @@
+ Start         Length     Name                   Class
+ 0001:00000000 000000020H .sampleA               CODE
+ 0002:00000000 000000010H .sampleB               DATA
+
+ Address         Publics by Value
+ 0001:00000000   SYNTHETIC_PRIVATE_FIRST
+ 0001:00000000   SYNTHETIC_PRIVATE_ALIAS
+ 0002:00000000   SYNTHETIC_PRIVATE_LAST

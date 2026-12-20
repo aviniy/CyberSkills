@@ -42,6 +42,18 @@ For Volatility 3, report exported roots, total rows and distinct PIDs separately
 
 For tabular exports, report the row count and the coverage of size measurements where available. A deletion marker alone cannot establish recoverability. Record any known limits on acquisition, ingest or export scope before drawing conclusions about missing evidence.
 
+## Program exports and debugger records
+
+Record the export format, byte size and SHA-256. Include a tool version only when supported by the evidence. A trace format version and a SARIF version describe file formats. They cannot establish the application build.
+
+For IDA, separate physical listing lines, distinct positions, MAP entries and pseudocode directives. Selections and output options can change all of these counts. Report a decompilation error as an observation about the export.
+
+For Ghidra, keep XML records, SARIF results and text lines in separate units. Ghidra uses SARIF to exchange program information. A result count alone carries no security severity. Record missing sections or incomplete export context before comparing reports.
+
+For x64dbg, distinguish the log's physical lines from recognized events. Language settings and custom messages can affect classification. Limit trace observations to the recorded interval. A stored thread identifier field alone cannot establish the total number of threads.
+
 ## Data minimization
 
 Include information that is necessary to establish observations and provenance. Omit unnecessary raw request and response content, credentials, secrets, free-text banners, and tool command arguments from shared reports. Use synthetic examples for development and testing.
+
+For program exports, omit source text, symbol names, individual addresses, register contents, memory values and raw log messages. Review the export basename before sharing reports.

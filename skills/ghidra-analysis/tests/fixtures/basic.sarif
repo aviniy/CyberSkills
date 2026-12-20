@@ -1,0 +1,30 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {"driver": {"name": "Ghidra", "version": "11.4.2"}},
+      "artifacts": [{"location": {"uri": "file:///synthetic/SYNTHETIC_PRIVATE_ARTIFACT"}}],
+      "results": [
+        {
+          "ruleId": "FUNCTIONS",
+          "message": {"text": "Function"},
+          "properties": {"additionalProperties": {"name": "SYNTHETIC_PRIVATE_FUNCTION"}},
+          "locations": [{"physicalLocation": {"address": {"absoluteAddress": 256}}}]
+        },
+        {
+          "ruleId": "FUNCTIONS",
+          "message": {"text": "Function"},
+          "locations": [
+            {"physicalLocation": {"address": {"absoluteAddress": 260}}},
+            {"physicalLocation": {"address": {"absoluteAddress": 264}}}
+          ]
+        },
+        {
+          "ruleId": "COMMENTS",
+          "message": {"text": "Comment"},
+          "properties": {"additionalProperties": {"comment": "SYNTHETIC_PRIVATE_NOTE"}}
+        }
+      ]
+    }
+  ]
+}

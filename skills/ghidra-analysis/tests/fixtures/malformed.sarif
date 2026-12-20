@@ -1,0 +1,9 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {"driver": {"name": "Ghidra", "version": "11.4.2"}},
+      "results": "SYNTHETIC_PRIVATE_INVALID_RECORD"
+    }
+  ]
+}

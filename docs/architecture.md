@@ -15,10 +15,13 @@ CyberSkills/
     ├── autopsy-analysis/
     ├── burp-suite-analysis/
     ├── ftk-imager-analysis/
+    ├── ghidra-analysis/
+    ├── ida-analysis/
     ├── nmap-analysis/
     ├── owasp-zap-analysis/
     ├── volatility3-analysis/
-    └── wireshark-analysis/
+    ├── wireshark-analysis/
+    └── x64dbg-analysis/
         ├── SKILL.md
         ├── LICENSE
         ├── scripts/
@@ -28,7 +31,7 @@ CyberSkills/
             └── fixtures/
 ```
 
-Each skill follows the layout shown under `wireshark-analysis/`. Include an optional resource directory when the workflow needs it. Bundle the skill's own runtime resources with it and document any external tools required for specific inputs.
+Each skill follows the layout shown under `x64dbg-analysis/`. Include an optional resource directory when the workflow needs it. Bundle the skill's own runtime resources with it and document any external tools required for specific inputs.
 
 ## Analysis pipeline
 
@@ -111,15 +114,17 @@ The analyzer counts roots, total rows and maximum depth, with roots at level one
 
 The report includes the export SHA-256 and omits individual process names, paths, commands and descriptions. The analyzer runs offline without loading a memory image or calling Volatility 3.
 
-## Future skills
+## IDA, Ghidra and x64dbg implementations
 
-| Skill | Initial input contract |
-| --- | --- |
-| `ida-analysis` | User-exported listings, MAP files, and available pseudocode |
-| `ghidra-analysis` | Exported XML, SARIF, or text |
-| `x64dbg-analysis` | Exported logs and trace records |
+Each skill accepts a single saved export of up to 16 MiB. The analyzers read local files through the Python standard library. They can run independently of the original application, project, executable and debug session.
 
-The table defines planned initial formats. Each implementation must validate its format and version assumptions against the vendor's documentation and representative supported data.
+| Skill | Input | Counting rules |
+| --- | --- | --- |
+| [ida-analysis](../skills/ida-analysis/SKILL.md) | Listing, MAP or pseudocode text | Track recognized listing positions, map entries or preprocessor directives according to the export type. |
+| [ghidra-analysis](../skills/ghidra-analysis/SKILL.md) | Program XML, Ghidra SARIF or plain text | Count XML section records, SARIF runs and results, or physical text lines. Ignore external resources. |
+| [x64dbg-analysis](../skills/x64dbg-analysis/SKILL.md) | Text log or binary trace | Classify supported log messages. For binary traces, validate the header and count framed records without reconstructing machine state. |
+
+The [development guide](development-guide.md) links the official format references. The [reporting standard](reporting-standard.md) explains how to present partial coverage and compare records.
 
 ## Packaging
 

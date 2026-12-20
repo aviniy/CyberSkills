@@ -42,6 +42,8 @@ For FTK Imager, test matching, conflicting and missing verification checksums se
 
 For Volatility 3, compare summaries of the same nested rows in JSON and JSONL. Check each export's SHA-256 separately. Include repeated PIDs, zero and false values, nulls and timestamps without offsets. Verify that process names, commands and free text stay out of both output formats.
 
+For IDA, test listing prefixes, optional MAP sections and decompilation error markers. For Ghidra, test XML and SARIF record counts independently and verify that external references remain unopened. For x64dbg, cover log encodings and both trace architectures. Include incomplete records and confirm that a parse error leaves no partial output.
+
 Run the Python standard library test suites from the repository root. With TShark available, the Wireshark suite also checks saved synthetic captures against the local decoder.
 
 ```powershell
@@ -52,6 +54,9 @@ python -m unittest discover -s skills/owasp-zap-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/ftk-imager-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/autopsy-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/volatility3-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/ida-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/ghidra-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/x64dbg-analysis/tests -p "test_*.py"
 ```
 
 Review skill metadata against the [Agent Skills specification](https://agentskills.io/specification). Validate independently after any change to helper scripts, the supported input format, or the reporting contract.
@@ -67,9 +72,9 @@ Use version-appropriate official documentation before adding or changing a workf
 | OWASP ZAP | [Report templates](https://www.zaproxy.org/docs/desktop/addons/report-generation/templates/), [Traditional JSON](https://www.zaproxy.org/docs/desktop/addons/report-generation/report-traditional-json/), [alert classifications](https://www.zaproxy.org/docs/desktop/start/features/alerts/) |
 | FTK Imager | [8.2 User Guide](https://d1kpmuwb7gvu1i.cloudfront.net/Imager/8.2/Exterro%20FTK%20Imager%208.2%20-%20User%20Guide%20.pdf#page=85), [evidence handling capabilities](https://www.exterro.com/digital-forensics-software/ftk-imager) |
 | Wireshark | [Packet exports](https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html), [frame fields](https://www.wireshark.org/docs/dfref/f/frame.html), [timestamps](https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTimestamps.html), [TShark](https://www.wireshark.org/docs/man-pages/tshark.html) |
-| IDA | [User documentation](https://docs.hex-rays.com/) |
-| Ghidra | [Official documentation](https://ghidra.re/) |
-| x64dbg | [Official documentation](https://help.x64dbg.com/) |
+| IDA | [MAP and LST exports](https://docs.hex-rays.com/ida-9.2/user-guide/user-interface/menu-bar/common-actions), [Create C file](https://docs.hex-rays.com/ida-9.2/user-guide/decompiler/interactive#file-produce-file-create-c-file-hotkey-ctrl-f5) |
+| Ghidra | [Export formats](https://ghidra.re/ghidra_docs/GhidraClass/Beginner/Introduction_to_Ghidra_Student_Guide.html), [Exporter help](https://github.com/NationalSecurityAgency/ghidra/blob/master/Ghidra/Features/Base/src/main/help/help/topics/ExporterPlugin/exporter.htm) |
+| x64dbg | [Log view](https://help.x64dbg.com/en/latest/gui/views/Log.html), [Trace view](https://help.x64dbg.com/en/latest/gui/views/Trace.html), [trace file specification](https://help.x64dbg.com/en/latest/developers/tracefile.html) |
 | Volatility 3 | [CLI documentation](https://volatility3.readthedocs.io/en/stable/vol-cli.html), [JSON and JSONL renderers](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/cli/text_renderer.html#JsonRenderer.render), [TreeGrid](https://volatility3.readthedocs.io/en/stable/volatility3.framework.interfaces.renderers.html#volatility3.framework.interfaces.renderers.TreeGrid) |
 | Autopsy | [Data sources](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/ds_page.html), [reporting](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/reporting_page.html), [data source integrity](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/data_source_integrity_page.html) |
 

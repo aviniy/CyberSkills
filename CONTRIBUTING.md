@@ -22,6 +22,9 @@ python -m unittest discover -s skills/owasp-zap-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/ftk-imager-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/autopsy-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/volatility3-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/ida-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/ghidra-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/x64dbg-analysis/tests -p "test_*.py"
 ```
 
 The Wireshark capture integration tests use local TShark when available. See the [development guide](docs/development-guide.md) for skill structure and documentation requirements.

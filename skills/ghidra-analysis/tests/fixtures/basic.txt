@@ -1,0 +1,5 @@
+                          Sample listing
+
+        SYNTHETIC_PRIVATE_LABEL:
+             Sample annotation
+             End of listing

@@ -1,0 +1,7 @@
+.text:00001000 ; SYNTHETIC_PRIVATE_NOTE
+.text:00001000 SYNTHETIC_PRIVATE_LABEL:
+.text:00001000
+.text:00001010 ; Synthetic annotation
+
+.data:00002000 SYNTHETIC_PRIVATE_DATA:
+.data:00002000 ; Synthetic data annotation

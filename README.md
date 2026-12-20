@@ -15,6 +15,9 @@ The workflows use artifacts supplied by the user from authorized environments, i
 | [ftk-imager-analysis](skills/ftk-imager-analysis/SKILL.md) | 0.4.0 | Implemented |
 | [autopsy-analysis](skills/autopsy-analysis/SKILL.md) | 0.4.0 | Implemented |
 | [volatility3-analysis](skills/volatility3-analysis/SKILL.md) | 0.5.0 | Implemented |
+| [ida-analysis](skills/ida-analysis/SKILL.md) | 0.6.0 | Implemented |
+| [ghidra-analysis](skills/ghidra-analysis/SKILL.md) | 0.6.0 | Implemented |
+| [x64dbg-analysis](skills/x64dbg-analysis/SKILL.md) | 0.6.0 | Implemented |
 
 The Nmap skill reads existing XML results locally. It inventories reported hosts and ports, preserves observed port states and service identification confidence, compares confirmed open ports with an optional local policy, and generates JSON or Markdown.
 
@@ -25,6 +28,8 @@ The Burp Suite and OWASP ZAP skills summarize saved reports by severity or risk,
 The FTK Imager skill compares acquisition and verification checksums recorded in an image summary. It also summarizes file hash lists and directory listings. The Autopsy skill summarizes file metadata, deletion markers and timestamp coverage in exported reports.
 
 The Volatility 3 skill summarizes nested rows in JSON and JSONL exports. It reports field coverage, distinct and repeated process IDs, and time ranges for recognized process and timeline fields.
+
+The IDA, Ghidra and x64dbg skills summarize saved listings, program metadata, logs and trace records. They process the exports offline without loading or running the original program.
 
 ## Getting started
 
@@ -142,6 +147,30 @@ python skills/volatility3-analysis/scripts/analyze_volatility3.py skills/volatil
 
 Both basic samples contain two roots and four rows across three levels. Each JSONL record contains a root and its descendants, so two records account for all four rows. The timeline sample shows how the analyzer reports a separate UTC range for each available date field.
 
+### IDA, Ghidra and x64dbg exports
+
+Each skill reads one local export up to 16 MiB using the Python standard library. Run these examples from the repository root.
+
+```powershell
+python skills/ida-analysis/scripts/analyze_ida.py skills/ida-analysis/tests/fixtures/basic.lst --format markdown
+python skills/ida-analysis/scripts/analyze_ida.py skills/ida-analysis/tests/fixtures/basic.map
+python skills/ida-analysis/scripts/analyze_ida.py skills/ida-analysis/tests/fixtures/basic.c
+python skills/ghidra-analysis/scripts/analyze_ghidra.py skills/ghidra-analysis/tests/fixtures/basic.xml --format markdown
+python skills/ghidra-analysis/scripts/analyze_ghidra.py skills/ghidra-analysis/tests/fixtures/basic.sarif
+python skills/ghidra-analysis/scripts/analyze_ghidra.py skills/ghidra-analysis/tests/fixtures/basic.txt
+python skills/x64dbg-analysis/scripts/analyze_x64dbg.py skills/x64dbg-analysis/tests/fixtures/basic.txt --format markdown
+```
+
+| Skill | Supported inputs | What to check |
+| --- | --- | --- |
+| [IDA](skills/ida-analysis/SKILL.md) | Segment-prefixed LST, English MAP tables and C exports with a Hex-Rays banner | Listing coverage, map records and reported decompilation errors |
+| [Ghidra](skills/ghidra-analysis/SKILL.md) | Program XML, Ghidra SARIF 2.1.0 and UTF-8 text listings | Exported sections, result records and text coverage |
+| [x64dbg](skills/x64dbg-analysis/SKILL.md) | Text logs and uncompressed x86 or x64 TRAC v1 files | English log markers and trace record counts |
+
+The x64dbg tests decode [synthetic trace samples](skills/x64dbg-analysis/tests/fixtures/) from hexadecimal text in a temporary directory. For a saved trace, pass the original `.trace32` or `.trace64` file to the analyzer.
+
+The reports identify the supplied export by SHA-256. A selected range, omitted columns or a short recording can limit the results. The skill guides document the tested formats and their limits.
+
 ## Install a skill independently
 
 Copy the complete directory for the skill you want into a local project's `.agents/skills/` directory. Keep its original folder name. For example, copy `skills/volatility3-analysis` to `.agents/skills/volatility3-analysis` and select it with `$volatility3-analysis`.
@@ -160,6 +189,9 @@ python -m unittest discover -s skills/owasp-zap-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/ftk-imager-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/autopsy-analysis/tests -p "test_*.py"
 python -m unittest discover -s skills/volatility3-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/ida-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/ghidra-analysis/tests -p "test_*.py"
+python -m unittest discover -s skills/x64dbg-analysis/tests -p "test_*.py"
 ```
 
 The bundled samples are synthetic and use reserved documentation addresses where applicable. Tests process local files offline. Wireshark capture integration tests use TShark when available.
