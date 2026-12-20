@@ -1,32 +1,34 @@
 ---
 name: ghidra-analysis
-description: Ghidra(기드라) 기본 Program XML 예제와 내보내기 결과의 레코드 수, 섹션 집계. 간단한 건수 질문도 내장 Python 분석기를 먼저 사용합니다. Summarize a saved Ghidra Program XML, SARIF 2.1.0 or ASCII listing export for authorized offline reporting. Use for section and record counts, SARIF categories and location coverage, or physical line measurements in JSON or Markdown.
+description: 기드라(Ghidra) 기본 예제와 저장된 Program XML에서 섹션별 레코드 수를 집계합니다. 단순 집계에도 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Count records in authorized Ghidra Program XML or SARIF 2.1.0 exports and measure lines in ASCII listings.
 license: Apache-2.0
 metadata:
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # Ghidra export analysis
 
-Use one authorized local export. Preserve the original file. The analyzer uses Python 3.10 or later and its standard library. It works without a Ghidra installation, project database, sidecar file or executable.
-
 ## Run the analyzer first
 
-**기본 예제나 한 가지 수치만 물어도 아래 분석기부터 실행하세요.** 섹션과 중첩된 세부 요소를 각각 레코드로 세지 않도록 합니다. 입력을 PowerShell 등으로 직접 집계하지 말고 분석기가 출력한 JSON에서 답을 찾으세요.
+**한 가지 수치만 물어도 입력을 직접 세지 말고 아래 전용 분석기를 먼저 실행하세요.** 설치·개념 질문이거나 사용자가 실행을 원하지 않으면 실행하지 않습니다.
 
-Run `scripts/analyze_ghidra.py` before parsing any supported input, including short requests and single counts. For the default synthetic sample, run this command from the directory containing this `SKILL.md`.
+- **예제·샘플**을 요청하고 파일을 따로 지정하지 않으면 경로를 되묻지 않습니다. 아래 명령으로 내장 합성 예제를 분석합니다. SARIF는 `basic.sarif`, 텍스트 목록은 `basic.txt`를 씁니다.
+- **사용자 파일**은 작업 폴더 기준으로 절대 경로를 확인합니다. 예제 경로 대신 지정한 파일만 사용합니다.
+- **입력 없음** — 예제 요청이 아니고 입력이 없거나 불분명하면 사용자에게 파일을 요청합니다.
+
+Use only synthetic examples in the requested format or authorized local exports for defensive review. Verify the Python path and version if ambiguous, especially on Windows. Run once from this `SKILL.md` directory with a trusted local Python 3.10+ (standard library).
 
 ```text
 python -B scripts/analyze_ghidra.py tests/fixtures/basic.xml
 ```
 
-For Program XML use `summary.record_count` for recognized records and report unknown records separately. Check warnings and answer only what was asked.
+Check the exit code and JSON warnings. For Program XML, `summary.record_count` counts recognized direct children of sections. Keep `summary.unknown_records` separate. Answer only what was asked.
 
-Use the fixture matching the requested format. If the user means their own file, ask for it when missing. If execution fails, explain why. Only use a custom parser after a runtime failure and with the user's agreement. Stop on rejected input, size limits or privacy restrictions.
+On failure, report the cause without exposing private data. Stop on rejected input, size limits or privacy restrictions. Never switch to manual counting, a custom parser or a live tool.
 
 ## Analyze a supplied export
 
-Resolve user paths relative to the workspace before running from the skill directory. The extension selects the input format. Use `.xml` for Program XML, `.sarif` or `.json` for SARIF and `.txt` for a confirmed text listing.
+Preserve the original export. Do not open Ghidra, a project database, a sidecar file or an executable. Use `.xml` for Program XML, `.sarif` or `.json` for SARIF and `.txt` for a confirmed text listing. Resolve output paths relative to the user's workspace.
 
 ```text
 python scripts/analyze_ghidra.py INPUT
@@ -34,7 +36,7 @@ python scripts/analyze_ghidra.py INPUT --format markdown
 python scripts/analyze_ghidra.py INPUT --format markdown --output REPORT.md
 ```
 
-JSON goes to standard output by default. Choose a new output path for a UTF-8 file. Other sample formats include `tests/fixtures/basic.sarif` or `tests/fixtures/basic.txt`. Check the [input guide](references/input-format.md) if an export is rejected.
+JSON goes to standard output by default. Choose a new output path for a UTF-8 file. Check the [input guide](references/input-format.md) if an export is rejected.
 
 ## Review the results
 

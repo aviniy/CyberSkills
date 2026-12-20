@@ -1,34 +1,34 @@
 ---
 name: wireshark-analysis
-description: Wireshark(와이어샤크) 패킷 목록과 기본 CSV 예제의 TCP·UDP 건수, 전송량 집계. 간단한 건수 질문도 내장 Python 분석기를 먼저 사용합니다. Summarize an existing Wireshark packet-list CSV, TShark fields export, JSON, PCAP or PCAPNG from an authorized local investigation. Use for traffic statistics, IP conversations, timing, capture quality and offline JSON or Markdown reports.
+description: 와이어샤크(Wireshark) 기본 예제와 저장된 패킷 목록(CSV·TSV·JSON)에서 TCP·UDP 건수와 전송량을 집계합니다. 단순 집계에도 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize protocols, timing and capture quality in authorized Wireshark or TShark CSV, TSV, JSON, PCAP and PCAPNG files.
 license: Apache-2.0
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Wireshark analysis
 
-Use a local artifact supplied for defensive review. Keep the original intact. The workflow reads saved data only.
-
 ## Run the analyzer first
 
-**기본 예제나 한 가지 수치만 물어도 아래 분석기부터 실행하세요.** 전송 길이와 캡처 길이를 구분합니다. 입력을 PowerShell 등으로 직접 집계하지 말고 분석기가 출력한 JSON에서 답을 찾으세요.
+**한 가지 수치만 물어도 입력을 직접 세지 말고 아래 전용 분석기를 먼저 실행하세요.** 설치·개념 질문이거나 사용자가 실행을 원하지 않으면 실행하지 않습니다.
 
-Run `scripts/analyze_wireshark.py` before parsing any supported input, including short requests and single counts. For the default synthetic sample, run this command from the directory containing this `SKILL.md`.
+- **예제·샘플**을 요청하고 파일을 따로 지정하지 않으면 경로를 되묻지 않습니다. 아래 명령으로 내장 합성 예제를 분석합니다. TShark 필드는 `fields.csv`, JSON·PCAP·PCAPNG는 해당 확장자의 `basic` 파일을 씁니다.
+- **사용자 파일**은 작업 폴더 기준으로 절대 경로를 확인합니다. 예제 경로 대신 지정한 파일만 사용합니다.
+- **입력 없음** — 예제 요청이 아니고 입력이 없거나 불분명하면 사용자에게 파일을 요청합니다.
+
+Use only synthetic examples in the requested format or authorized local exports for defensive review. Verify the Python path and version if ambiguous, especially on Windows. Run once from this `SKILL.md` directory with a trusted local Python 3.10+.
 
 ```text
 python -B scripts/analyze_wireshark.py tests/fixtures/basic.csv
 ```
 
-Use `summary.protocol_counts` for protocol totals and `summary.wire_bytes` for reported wire length. Check warnings and answer only what was asked.
+Check the exit code and JSON warnings. Use `summary.protocol_counts` for protocol totals. Distinguish `summary.wire_bytes` from `summary.captured_bytes`. Answer only what was asked.
 
-Use the fixture matching the requested format. If the user means their own file, ask for it when missing. If execution fails, explain why. Only use a custom parser after a runtime failure and with the user's agreement. Stop on rejected input, size limits or privacy restrictions.
+On failure, report the cause without exposing private data. Stop on rejected input, size limits or privacy restrictions. Never switch to manual counting, a custom parser or a live tool.
 
 ## Analyze a supplied export
 
-Use Python 3.10 or later. CSV and JSON use the standard library. Uncompressed PCAP and PCAPNG require a local TShark installation. The script checks the standard Windows Wireshark folder and absolute directories on `PATH`.
-
-Resolve input and output paths in the user's workspace, then run from this skill directory with the resolved paths. Choose one command according to the requested output.
+Preserve the original artifact. CSV, TSV and JSON use the standard library. Uncompressed PCAP and PCAPNG require a trusted local TShark installation. The script checks the standard Windows Wireshark folder and absolute directories on `PATH`. Never start a capture. Resolve output paths relative to the user's workspace.
 
 ```text
 python scripts/analyze_wireshark.py INPUT

@@ -1,32 +1,34 @@
 ---
 name: burp-suite-analysis
-description: Burp Suite(버프 스위트) XML 보고서와 기본 예제의 이슈 건수, 유형 수, 조치 안내 집계. 간단한 건수 질문도 내장 Python 분석기를 먼저 사용합니다. Summarize an existing Burp Suite issue report in XML for offline defensive reporting. Use for aggregate issue counts, severity and confidence distributions, serial and type coverage, and remediation documentation coverage.
+description: 버프 스위트(Burp Suite) 기본 예제와 저장된 XML 보고서에서 이슈 건수와 중복을 제외한 유형 수를 집계합니다. 단순 집계에도 전용 분석기를 먼저 씁니다. 설치·개념 질문은 제외합니다. Summarize issue counts, severity, confidence and remediation coverage in authorized Burp Suite XML reports.
 license: Apache-2.0
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Burp Suite issue reporting
 
-Use a local XML issue report provided for an authorized review. Keep the original artifact intact. For a format mismatch, check [the XML input guide](references/xml-format.md).
-
 ## Run the analyzer first
 
-**기본 예제나 한 가지 수치만 물어도 아래 분석기부터 실행하세요.** 이슈 수와 중복을 제외한 유형 수가 다를 수 있습니다. 입력을 PowerShell 등으로 직접 집계하지 말고 분석기가 출력한 JSON에서 답을 찾으세요.
+**한 가지 수치만 물어도 입력을 직접 세지 말고 아래 전용 분석기를 먼저 실행하세요.** 설치·개념 질문이거나 사용자가 실행을 원하지 않으면 실행하지 않습니다.
 
-Run `scripts/analyze_burp.py` before parsing any supported input, including short requests and single counts. For the default synthetic sample, run this command from the directory containing this `SKILL.md`.
+- **예제·샘플**을 요청하고 파일을 따로 지정하지 않으면 경로를 되묻지 않습니다. 아래 명령으로 내장 합성 예제를 분석합니다.
+- **사용자 파일**은 작업 폴더 기준으로 절대 경로를 확인합니다. 예제 경로 대신 지정한 파일만 사용합니다.
+- **입력 없음** — 예제 요청이 아니고 입력이 없거나 불분명하면 사용자에게 파일을 요청합니다.
+
+Use only synthetic examples in the requested format or authorized local exports for defensive review. Verify the Python path and version if ambiguous, especially on Windows. Run once from this `SKILL.md` directory with a trusted local Python 3.10+ (standard library).
 
 ```text
 python -B scripts/analyze_burp.py tests/fixtures/basic.xml
 ```
 
-Use `summary.issue_count` for issues and `summary.distinct_type_count` for unique types. Check warnings and answer only what was asked.
+Check the exit code and JSON warnings. Use `summary.issue_count` for issues and `summary.distinct_type_count` for unique types. Answer only what was asked.
 
-Use the fixture matching the requested format. If the user means their own file, ask for it when missing. If execution fails, explain why. Only use a custom parser after a runtime failure and with the user's agreement. Stop on rejected input, size limits or privacy restrictions.
+On failure, report the cause without exposing private data. Stop on rejected input, size limits or privacy restrictions. Never switch to manual counting, a custom parser or a live tool.
 
 ## Analyze a supplied export
 
-Requires Python 3.10 or later and its standard library. Resolve user file paths relative to their workspace before running one of these commands from the skill directory.
+Preserve the original issue report. For a format mismatch, check [the XML input guide](references/xml-format.md). Resolve output paths relative to the user's workspace.
 
 ```text
 python scripts/analyze_burp.py INPUT.xml

@@ -4,7 +4,14 @@
     "fixture": "basic.csv",
     "expected": {
       "deletion.marked": 1
-    }
+    },
+    "short": [
+      "오토프시 예제 삭제 표시 몇 개야?",
+      "Autopsy 샘플에 삭제된 항목 몇 건?"
+    ],
+    "short_fields": [
+      "deletion.marked"
+    ]
   },
   "burp-suite-analysis": {
     "prompt": "Burp Suite에 딸린 기본 XML 보고서 예제에는 이슈가 몇 건이고 유형이 몇 가지야? 로컬 합성 예제만 읽어 줘.",
@@ -12,7 +19,14 @@
     "expected": {
       "issue_count": 3,
       "distinct_type_count": 2
-    }
+    },
+    "short": [
+      "버프 스위트 예제 이슈 몇 건?",
+      "Burp Suite 샘플 이슈 수는?"
+    ],
+    "short_fields": [
+      "issue_count"
+    ]
   },
   "ftk-imager-analysis": {
     "prompt": "FTK Imager의 기본 이미지 요약 TXT 예제에서 취득할 때와 검증할 때의 해시가 서로 맞는지 확인해 줘. 로컬 합성 예제만 읽어 줘.",
@@ -20,14 +34,29 @@
     "expected": {
       "checksums.MD5.comparison": "match",
       "checksums.SHA1.comparison": "match"
-    }
+    },
+    "short": [
+      "FTK 이미저 예제 해시 맞아?",
+      "FTK Imager 샘플 해시 일치해?"
+    ],
+    "short_fields": [
+      "checksums.MD5.comparison",
+      "checksums.SHA1.comparison"
+    ]
   },
   "ghidra-analysis": {
     "prompt": "Ghidra의 기본 Program XML 예제에는 레코드가 총 몇 개 있어? 로컬 합성 예제만 읽어 줘.",
     "fixture": "basic.xml",
     "expected": {
       "record_count": 6
-    }
+    },
+    "short": [
+      "기드라 XML 예제 레코드 몇 개?",
+      "Ghidra 샘플 XML 레코드 수는?"
+    ],
+    "short_fields": [
+      "record_count"
+    ]
   },
   "ida-analysis": {
     "prompt": "IDA에 딸린 기본 LST 예제의 총 줄 수와 고유 위치 수가 궁금해. 로컬 합성 예제만 읽어 줘.",
@@ -35,20 +64,43 @@
     "expected": {
       "line_count": 7,
       "distinct_positions": 3
-    }
+    },
+    "short": [
+      "IDA LST 예제 몇 줄이야?",
+      "아이다 LST 샘플 총 줄 수는?"
+    ],
+    "short_fields": [
+      "line_count"
+    ]
   },
   "nmap-analysis": {
     "prompt": "Nmap에 딸린 기본 XML 예제에 기록된 호스트가 총 몇 개야? 스캔 없이 로컬 합성 예제만 읽어 줘.",
     "fixture": "basic.xml",
     "expected": {
       "host_count": 1
-    }
+    },
+    "short": [
+      "엔맵 XML 예제 호스트 몇 개야?",
+      "Nmap 샘플에 호스트 몇 대야?"
+    ],
+    "short_fields": [
+      "host_count"
+    ]
   },
   "owasp-zap-analysis": {
     "prompt": "OWASP ZAP의 기본 JSON 보고서 예제에 경고 그룹이 몇 개야? 로컬 합성 예제만 읽어 줘.",
     "fixture": "basic.json",
     "expected": {
-      "alert_group_count": 3,
+      "alert_group_count": 3
+    },
+    "short": [
+      "ZAP 예제 경고 그룹 몇 개?",
+      "OWASP ZAP 샘플 경고 그룹 수는?"
+    ],
+    "short_fields": [
+      "alert_group_count"
+    ],
+    "checks": {
       "listed_instance_count": 4
     }
   },
@@ -57,7 +109,14 @@
     "fixture": "basic.json",
     "expected": {
       "row_count": 4
-    }
+    },
+    "short": [
+      "볼라틸리티 3 예제 자식까지 몇 행?",
+      "Volatility3 샘플 전체 행 수는?"
+    ],
+    "short_fields": [
+      "row_count"
+    ]
   },
   "wireshark-analysis": {
     "prompt": "와이어샤크에 딸린 기본 CSV 예제에서 TCP랑 UDP가 각각 몇 건인지 알려 줘. 로컬 합성 예제만 읽어서 확인해 줘.",
@@ -65,14 +124,30 @@
     "expected": {
       "protocol_counts.TCP": 2,
       "protocol_counts.UDP": 1
-    }
+    },
+    "short": [
+      "와이어샤크 예제 TCP 몇 건?",
+      "Wireshark 샘플 TCP 몇 개야?"
+    ],
+    "short_fields": [
+      "protocol_counts.TCP"
+    ]
   },
   "x64dbg-analysis": {
     "prompt": "x64dbg의 기본 TXT 로그 예제에서 전체 줄 중 몇 줄을 인식했어? 로컬 합성 예제만 읽어 줘.",
     "fixture": "basic.txt",
     "expected": {
       "line_count": 8,
-      "recognized_lines": 6,
+      "recognized_lines": 6
+    },
+    "short": [
+      "x64dbg 로그 예제 몇 줄 인식했어?",
+      "x64dbg 샘플 로그 인식된 줄 수는?"
+    ],
+    "short_fields": [
+      "recognized_lines"
+    ],
+    "checks": {
       "blank_lines": 1,
       "unclassified_lines": 1
     }
